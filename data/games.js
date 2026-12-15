@@ -7,6 +7,14 @@
 window.SITE = {
   verified: "December 14, 2026",
   url: "https://charlieb303.github.io/dialed-in/",
+  brand: "charlieb303",
+  repo: "https://github.com/charlieb303/dialed-in",
+  socials: [
+    { id: "youtube", name: "YouTube", handle: "@charlieb3032", url: "https://www.youtube.com/@charlieb3032", blurb: "Settings breakdowns and gameplay" },
+    { id: "twitch", name: "Twitch", handle: "charlieb303", url: "https://www.twitch.tv/charlieb303", blurb: "Live streams" },
+    { id: "instagram", name: "Instagram", handle: "@rebeltradingcards303", url: "https://www.instagram.com/rebeltradingcards303", blurb: "Rebel Trading Cards" },
+    { id: "ebay", name: "eBay", handle: "rebeltradingcards303", url: "https://www.ebay.com/usr/rebeltradingcards303", blurb: "Shop Rebel Trading Cards" }
+  ],
   platforms: [
     { id: "ps5", name: "PS5", slug: "ps5" },
     { id: "ps5pro", name: "PS5 Pro", slug: "ps5-pro" },
@@ -28,8 +36,8 @@ window.TOP = {
     note: "From PlayStation Store's November 2026 download charts (US/Canada paid PS5 chart plus the free-to-play chart).",
     list: [
       ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Call of Duty: Modern Warfare 4", "modern-warfare-4"],
-      ["Call of Duty: Warzone"], ["Roblox"], ["EA Sports FC 27"], ["NBA 2K27"], ["Madden NFL 27"],
-      ["Rocket League"], ["Minecraft"], ["Rainbow Six Siege"], ["Marvel Rivals"], ["Apex Legends"],
+      ["Call of Duty: Warzone", "warzone"], ["Roblox"], ["EA Sports FC 27", "ea-sports-fc-27"], ["NBA 2K27"], ["Madden NFL 27"],
+      ["Rocket League", "rocket-league"], ["Minecraft", "minecraft"], ["Rainbow Six Siege", "rainbow-six-siege"], ["Marvel Rivals", "marvel-rivals"], ["Apex Legends", "apex-legends"],
       ["BeamNG.drive"], ["007 First Light"], ["Grand Theft Auto V"], ["College Football 27"],
       ["Phantom Blade Zero"], ["Marvel's Wolverine"], ["PEAK"]
     ]
@@ -37,10 +45,10 @@ window.TOP = {
   xbox: {
     note: "From the Microsoft Store's most-played Xbox games list, checked December 14, 2026.",
     list: [
-      ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Roblox"], ["Minecraft"],
-      ["Call of Duty: Modern Warfare 4", "modern-warfare-4"], ["Rocket League"], ["Rainbow Six Siege"], ["Grand Theft Auto V"],
-      ["NBA 2K27"], ["Madden NFL 27"], ["College Football 27"], ["Marvel Rivals"], ["Apex Legends"],
-      ["Overwatch"], ["Schedule I"], ["Red Dead Redemption 2"], ["EA Sports FC 27"], ["Forza Horizon 6"],
+      ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Roblox"], ["Minecraft", "minecraft"],
+      ["Call of Duty: Modern Warfare 4", "modern-warfare-4"], ["Rocket League", "rocket-league"], ["Rainbow Six Siege", "rainbow-six-siege"], ["Grand Theft Auto V"],
+      ["NBA 2K27"], ["Madden NFL 27"], ["College Football 27"], ["Marvel Rivals", "marvel-rivals"], ["Apex Legends", "apex-legends"],
+      ["Overwatch"], ["Schedule I"], ["Red Dead Redemption 2"], ["EA Sports FC 27", "ea-sports-fc-27"], ["Forza Horizon 6", "forza-horizon-6"],
       ["Battlefield 6"], ["ARC Raiders"]
     ]
   },
@@ -51,7 +59,7 @@ window.TOP = {
       ["Nintendo Switch Sports Resort"], ["Xenoblade Chronicles 3"], ["Pokémon Pokopia"],
       ["Dragon Quest Monsters: The Withered World"], ["Mario Kart World"], ["Hela: Of Mice & Magic"],
       ["Professor Layton and the New World of Steam"], ["Call of Duty: Modern Warfare 4", "modern-warfare-4"],
-      ["Zelda: Breath of the Wild"], ["Fire Emblem: Fortune's Weave"], ["Minecraft"],
+      ["Zelda: Breath of the Wild"], ["Fire Emblem: Fortune's Weave"], ["Minecraft", "minecraft"],
       ["Kirby and the Forgotten Land"], ["The Ascent"], ["Hogwarts Legacy"], ["Fortnite", "fortnite"],
       ["Minecraft Dungeons 2"], ["Final Fantasy Resonance"]
     ]
@@ -232,3 +240,225 @@ window.GAMES = [
     ]
   }
 ];
+
+/* ---------- Batch 2 (December 14, 2026) ---------- */
+Object.assign(window.SOURCES, {
+  xbgS1: ["Xboxygen: MW4 and Warzone Season 1 opens 120Hz Performance Mode without VRR (Nov 6, 2026)", "https://www.xboxygen.com/?p=373252"],
+  wcS1: ["Windows Central: Season 1 brings 120Hz back to all 120Hz displays", "https://www.windowscentral.com/gaming/call-of-duty/modern-warfare-4-bringing-back-120hz"],
+  beebomWz: ["Beebom: Best Warzone controller settings (updated Dec 31, 2025)", "https://beebom.com/best-warzone-controller-settings/"],
+  ggWz: ["Gamer Guides: Best Warzone settings 2026 (updated Nov 26, 2026)", "https://gamer-guides.com/warzone/best-warzone-settings/"],
+  rlHelp: ["Rocket League support: Enhanced support for PS5 and Xbox Series X|S", "https://rocketleaguehelp.epicgames.com/help/en-US/c-Category_RocketLeague/c-RocketLeague_TechnicalSupport/is-there-enhanced-rocket-league-support-for-playstation-5-and-xbox-series-x-s-a000084218"],
+  opsRL: ["Operation Sports: Best Rocket League camera, controller and game settings (Jun 23, 2025)", "https://www.operationsports.com/best-rocket-league-game-settings-controls"],
+  esnRL: ["Esports.net: Rocket League pro settings", "https://www.esports.net/wiki/guides/rocket-league-pro-settings/"],
+  trRiv: ["TechRadar: Marvel Rivals best graphics settings for PS5, PS5 Pro and Xbox (May 16, 2025)", "https://www.techradar.com/gaming/marvel-rivals-best-graphics-settings-ps5-ps5-pro-xbox"],
+  tsRiv: ["Turbosmurfs: Marvel Rivals controller settings 2026 (Sep 2, 2026)", "https://turbosmurfs.gg/?p=7868"],
+  eaFps: ["EA Help: How to change and cap your FPS in Apex Legends", "https://help.ea.com/no/articles/apex-legends/change-and-cap-fps"],
+  eaBest: ["EA Help: Best settings for Apex Legends", "https://help.ea.com/en/articles/apex-legends/best-settings-pc"],
+  gpApex: ["Gamepur: Best console settings in Apex Legends (Oct 18, 2022)", "https://www.gamepur.com/guides/the-best-console-settings-in-apex-legends"],
+  doteFC: ["Dot Esports: Best EA FC 27 camera and controller settings (Sep 30, 2026)", "https://dotesports.com/ea-sports-fc/guides/best-ea-fc-27-camera-controller-settings"],
+  destFC: ["Destructoid: Best camera and controller settings in FC 27", "https://www.destructoid.com/best-camera-and-controller-settings-in-fc-27/"],
+  tsR6: ["Timesaver: Rainbow Six Siege best settings Y11S3 (Sep 19, 2026)", "https://timesaver.gg/blog/rainbow-six-siege-best-settings-y11s3"],
+  alvR6: ["ALVIRAN: Best R6 settings 2026", "https://alviran.net/blog/r6-siege-settings-guide-2026/"],
+  u7R6: ["U7BUY: Rainbow Six Siege settings (Ubisoft console targets)", "https://www.u7buy.com/blog/rainbow-six-siege-settings/"],
+  honeR6: ["Hone: Best Rainbow Six Siege settings for PC, Xbox and PS5 (Dec 9, 2025)", "https://hone.gg/blog/rainbow-six-siege-settings/"],
+  skR6: ["Sportskeeda: Best FOV settings for Rainbow Six Siege X", "https://www.sportskeeda.com/gaming-tech/best-fov-settings-rainbow-six-siege-x"],
+  phFH: ["PlayHub: Forza Horizon 6 best settings (May 15, 2026)", "https://playhub.com/blog/forza-horizon-6/best-settings-673244"],
+  dexFH: ["Dexerto: Best Forza Horizon 6 controller settings", "https://www.dexerto.com/wikis/forza-horizon-6/best-controller-settings/"],
+  trxFH: ["Traxion: Forza Horizon 6 Xbox graphics and performance modes", "https://traxion.gg/forza-horizon-6-xbox-graphics-and-performance-modes-detailed/"],
+  forzaNet: ["Forza.net: Forza Horizon 6 PS5 pre-order and release", "https://forza.net/news/forza-horizon-6-pre-order-ps5"],
+  mcVV: ["Minecraft.net: Vibrant Visuals", "https://minecraft.net/en-us/vibrant-visuals-update"],
+  skVV: ["Sportskeeda: Vibrant Visuals best settings and how to turn it on", "https://www.sportskeeda.com/minecraft/minecraft-bedrock-vibrant-visuals-how-turn-on-best-settings-requirements"],
+  tvMC: ["Twisted Voxel: Minecraft Switch 2 Performance vs Quality mode (Oct 31, 2026)", "https://twistedvoxel.com/minecraft-switch-2-graphics-modes/"],
+  wcMC: ["Windows Central: Minecraft Vibrant Visuals on Xbox Series X|S", "https://www.windowscentral.com/gaming/minecraft/minecraft-vibrant-visuals-what-it-gets-right-and-where-it-falls-short"]
+});
+
+window.GAMES.push(
+  {
+    id: "warzone", name: "Call of Duty: Warzone", short: "Warzone", color: "#9bff3d",
+    on: ["ps5", "ps5pro", "xbox"],
+    perf: {
+      ps5: ["60 or 120Hz", "Performance Mode (120Hz) needs a 120Hz display. Since Season 1 (Nov 6) VRR is recommended but no longer required.", ["xbgS1", "wcS1"]],
+      ps5pro: ["60 or 120Hz", "Same rule as PS5: any 120Hz display unlocks Performance Mode, VRR recommended.", ["xbgS1", "wcS1"]],
+      xbox: ["60 or 120Hz", "Performance Mode (120Hz) on any 120Hz display since Season 1; VRR recommended.", ["xbgS1", "wcS1"]]
+    },
+    rows: [
+      { c: 0, n: "Performance Mode (120Hz)", p: "Settings → Graphics", v: { fps: "On", vis: "Off, 60Hz", comp: "On", cine: "Off, 60Hz" }, pickFor: ["vis", "cine"], s: ["xbgS1"] },
+      { c: 0, n: "Field of View", p: "Settings → Graphics → View", v: { fps: "105", vis: "105", comp: "105", cine: "Default" }, pickFor: ["cine"], s: ["beebomWz"] },
+      { c: 0, n: "ADS Field of View / Weapon Field of View", p: "Settings → Graphics → View", v: "Affected / Wide", s: ["beebomWz"] },
+      { c: 1, n: "Horizontal / Vertical Stick Sensitivity", p: "Settings → Controller", v: "7 / 7", s: ["beebomWz"] },
+      { c: 1, n: "Right Stick Min deadzone", p: "Settings → Controller → Deadzone Inputs", v: "0 (3 if the stick drifts)", s: ["ggWz"] },
+      { c: 1, n: "Left Stick Min / Max", p: "Settings → Controller → Deadzone Inputs", v: "1–3 / 67–70", s: ["ggWz"] },
+      { c: 1, n: "Aim Response Curve Type", p: "Settings → Controller → Aiming", v: "Dynamic", s: ["beebomWz"] },
+      { c: 1, n: "ADS Sensitivity Transition Timing", p: "Settings → Controller → Aiming", v: "Instant", s: ["beebomWz"] },
+      { c: 1, n: "Custom Sensitivity Per Zoom", p: "Settings → Controller → Aiming", v: "On: 0.85 up to 5x zoom, 1.00 above", s: ["beebomWz"] },
+      { c: 1, n: "Target Aim Assist / ADS Aim Assist", p: "Settings → Controller → Aiming", v: "On / On", s: ["beebomWz"] },
+      { c: 1, n: "Controller Vibration", p: "Settings → Controller", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], s: ["beebomWz"] },
+      { c: 1, n: "Trigger Effect", p: "Settings → Controller", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], plat: PS, s: ["beebomWz"] },
+      { c: 2, n: "Ground Vehicles / Air Killstreak multiplier", p: "Settings → Controller → Aiming", v: "1.00 / 1.00", s: ["beebomWz"] },
+      { c: 2, n: "Vehicle Field of View", p: "Settings → Graphics → View", v: "Default", s: ["beebomWz"] },
+      { c: 3, n: "Sprint Assist", p: "Settings → Controller → Movement", v: "Tactical Sprint Assist", s: ["beebomWz"] },
+      { c: 3, n: "Slide Maintains Sprint", p: "Settings → Controller → Movement", v: "On", s: ["beebomWz"] },
+      { c: 3, n: "Tactical Sprint Activation", p: "Settings → Controller → Movement", v: "Single Tap Sprint", s: ["beebomWz"] },
+      { c: 3, n: "Auto Door Peek", p: "Settings → Controller → Movement", v: "Off", s: ["beebomWz"] },
+      { c: 5, n: "Mute Licensed Music", p: "Settings → Audio", v: { fps: "On", vis: "Optional", comp: "On", cine: "Off" }, pickFor: ["vis", "cine"], s: ["ggWz"] }
+    ]
+  },
+  {
+    id: "rocket-league", name: "Rocket League", short: "Rocket League", color: "#3db8ff",
+    on: ["ps5", "ps5pro", "xbox"],
+    perf: {
+      ps5: ["60 or 120 fps", "4K at 60 fps with HDR, or 4K at 120 fps without HDR when 120 Hz output is on.", ["rlHelp"]],
+      ps5pro: ["60 or 120 fps", "Same choice as PS5: 60 fps with HDR, or 120 fps with HDR off.", ["rlHelp"]],
+      xbox: ["60 or 120 fps", "Series X: Performance 2688×1512 at 120 fps with HDR, Quality 4K/60. Series S: 1344×756 at 120, or 1080p/60.", ["rlHelp"]]
+    },
+    rows: [
+      { c: 0, n: "Video Quality", p: "Settings → Video", v: { fps: "Performance (120 fps)", vis: "Quality (4K/60)", comp: "Performance (120 fps)", cine: "Quality (4K/60)" }, plat: ["xbox"], s: ["rlHelp"] },
+      { c: 0, n: "Enable 120 Hz Output", p: "PS5 Settings → Screen and Video", v: { fps: "On (HDR turns off)", vis: "Off (keeps HDR)", comp: "On (HDR turns off)", cine: "Off (keeps HDR)" }, plat: PS, s: ["rlHelp"] },
+      { c: 2, n: "Steering / Aerial Sensitivity", p: "Settings → Controls", v: "1.10 / 1.10", s: ["opsRL"] },
+      { c: 2, n: "Controller Deadzone", p: "Settings → Controls", v: { fps: "0.15", vis: "0.15", comp: "0.05–0.10, lowest without drift", cine: "0.15" }, s: ["opsRL", "esnRL"] },
+      { c: 2, n: "Dodge Deadzone", p: "Settings → Controls", v: { fps: "0.60", vis: "0.60", comp: "0.40–0.70", cine: "0.60" }, s: ["opsRL", "esnRL"] },
+      { c: 2, n: "Controller Vibration", p: "Settings → Controls", v: { fps: "Disabled", vis: "Disabled", comp: "Disabled", cine: "On" }, pickFor: ["cine"], s: ["opsRL"] },
+      { c: 4, n: "Camera Shake", p: "Settings → Camera", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], s: ["opsRL"] },
+      { c: 4, n: "Field of View", p: "Settings → Camera", v: "110", s: ["opsRL"] },
+      { c: 4, n: "Distance / Height / Angle", p: "Settings → Camera", v: "270 / 110 / -3.0", s: ["opsRL"] },
+      { c: 4, n: "Stiffness / Swivel Speed / Transition Speed", p: "Settings → Camera", v: "0.50 / 4.00 / 1.0", s: ["opsRL"] },
+      { c: 4, n: "Ball Camera Mode", p: "Settings → Controls", v: "Toggle", s: ["opsRL"] }
+    ]
+  },
+  {
+    id: "marvel-rivals", name: "Marvel Rivals", short: "Rivals", color: "#ff3d3d",
+    on: ["ps5", "ps5pro", "xbox"],
+    perf: {
+      ps5: ["60 or 120 fps", "Standard Mode runs 1440p at 60 fps; High Frame Rate Mode runs 120 fps at a lower resolution.", ["trRiv"]],
+      ps5pro: ["4K60 Pro or 120 fps", "Pro Mode targets 4K at 60 fps with Lumen lighting and reflections; High Frame Rate Mode runs 120 fps at a higher resolution than base PS5.", ["trRiv"]],
+      xbox: ["60 or 120 fps", "Series X has Standard and High Frame Rate (120 fps) modes. Series S has Standard Mode at 60 fps only.", ["trRiv", "tsRiv"]]
+    },
+    rows: [
+      { c: 0, n: "Graphics Mode", p: "Settings → Graphics", v: { fps: "High Frame Rate (120 fps)", vis: "Standard (1440p/60)", comp: "High Frame Rate (120 fps)", cine: "Standard (1440p/60)" }, pickFor: ["vis", "cine"], plat: ["ps5", "xbox"], w: "120 fps needs a 120Hz display set up at console level. Series S only has Standard.", s: ["trRiv", "tsRiv"] },
+      { c: 0, n: "Graphics Mode", p: "Settings → Graphics", v: { fps: "High Frame Rate (120 fps)", vis: "Pro Mode (4K/60)", comp: "High Frame Rate (120 fps)", cine: "Pro Mode (4K/60)" }, plat: ["ps5pro"], s: ["trRiv"] },
+      { c: 0, n: "Enemy outline color", p: "Settings → Accessibility", v: { fps: "Yellow", vis: "Default", comp: "Yellow", cine: "Default" }, pickFor: ["vis", "cine"], w: "Stands out against the dark purple and blue maps.", s: ["trRiv"] },
+      { c: 1, n: "Aim Sensitivity Curve Type", p: "Settings → Controller", v: "Linear Curve", s: ["tsRiv"] },
+      { c: 1, n: "Vertical sensitivity", p: "Settings → Controller", v: "100–200 (guides vary)", s: ["tsRiv"] },
+      { c: 1, n: "Min / Max Input Deadzone", p: "Settings → Controller", v: "1 / 1, raise the minimum until drift stops", s: ["tsRiv"] },
+      { c: 1, n: "Aim Assist Strength", p: "Settings → Controller", v: "80–90", s: ["tsRiv"] },
+      { c: 1, n: "Aim Assist Window Size", p: "Settings → Controller", v: "30–40", s: ["tsRiv"] },
+      { c: 1, n: "Aim Assist Ease In", p: "Settings → Controller", v: "Projectile heroes 80 · hitscan 40 · melee 0", s: ["tsRiv"] },
+      { c: 1, n: "Horizontal Max Deadzone Response Time", p: "Settings → Controller", v: "30", s: ["tsRiv"] },
+      { c: 1, n: "Trigger Effect", p: "Settings → Controller", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], plat: PS, s: ["tsRiv"] },
+      { c: 1, n: "Vibration", p: "Settings → Controller", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], s: ["tsRiv"] }
+    ]
+  },
+  {
+    id: "apex-legends", name: "Apex Legends", short: "Apex", color: "#ff5a3d",
+    on: ["ps5", "ps5pro", "xbox"],
+    perf: {
+      ps5: ["60 or 120 fps", "Set Graphics Mode to Performance for 120 fps. Needs a 120Hz display and an HDMI cable that supports it.", ["eaFps"]],
+      ps5pro: ["60 or 120 fps", "Same as PS5: Graphics Mode → Performance for 120 fps on a 120Hz display.", ["eaFps"]],
+      xbox: ["60 or 120 fps", "Graphics Mode → Performance gives 120 fps on a 120Hz display.", ["eaFps"]]
+    },
+    rows: [
+      { c: 0, n: "Graphics Mode", p: "Settings → Video", v: { fps: "Performance", vis: "Off (default)", comp: "Performance", cine: "Off (default)" }, pickFor: ["vis", "cine"], s: ["eaFps"] },
+      { c: 0, n: "Field of View", p: "Settings → Video", d: "70", v: { fps: "110", vis: "90–100", comp: "110", cine: "90" }, pickFor: ["cine"], w: "Higher shows more around you; far enemies look smaller.", s: ["eaBest", "gpApex"] },
+      { c: 0, n: "FOV Ability Scaling", p: "Settings → Video", v: "Enabled", s: ["gpApex"] },
+      { c: 0, n: "Sprint View Shake", p: "Settings → Video", v: { fps: "Minimal", vis: "Minimal", comp: "Minimal", cine: "Normal" }, pickFor: ["cine"], s: ["eaBest", "gpApex"] },
+      { c: 0, n: "Brightness", p: "Settings → Video", v: { fps: "Slightly higher", vis: "Default", comp: "Slightly higher", cine: "Default" }, pickFor: ["vis", "cine"], s: ["eaBest"] },
+      { c: 1, n: "Look Sensitivity / ADS", p: "Settings → Controller", d: "3 / 3", v: "4 / 3", s: ["eaBest"] },
+      { c: 1, n: "Response Curve", p: "Settings → Controller", v: { fps: "Classic", vis: "Classic", comp: "Linear (shows stick drift more)", cine: "Classic" }, s: ["eaBest"] },
+      { c: 5, n: "Master / Sound Effects Volume", p: "Settings → Audio", v: "100% / 100%", s: ["eaBest", "gpApex"] },
+      { c: 5, n: "Dialogue / Music / Lobby Music", p: "Settings → Audio", v: { fps: "85% / under 50% / under 50%", vis: "85% / under 50% / under 50%", comp: "85% / under 50% / under 50%", cine: "Default" }, pickFor: ["cine"], s: ["gpApex"] },
+      { c: 6, n: "Interact Prompt Style", p: "Settings → Gameplay", v: "Compact", s: ["gpApex"] },
+      { c: 6, n: "Taking Damage Closes Deathbox or Crafting Menu", p: "Settings → Gameplay", v: "On", s: ["gpApex"] }
+    ]
+  },
+  {
+    id: "ea-sports-fc-27", name: "EA Sports FC 27", short: "FC 27", color: "#3dffd0",
+    on: ["ps5", "ps5pro", "xbox"],
+    perf: {
+      ps5: ["Camera + assists", "In FC the settings that change how you play are the camera and the controller assists. They're the same on every console.", []],
+      ps5pro: ["Camera + assists", "Same settings as PS5.", []],
+      xbox: ["Camera + assists", "Same settings as PlayStation.", []]
+    },
+    note: "For a football game the four goals mostly change the camera and assist choices.",
+    rows: [
+      { c: 4, n: "11v11 Camera (online, offline, career, clubs)", p: "Settings → Camera", v: { fps: "Co-op", vis: "Co-op", comp: "Co-op", cine: "Tele Broadcast" }, pickFor: ["cine"], w: "Co-op sits high and shows most of the pitch.", s: ["doteFC", "destFC"] },
+      { c: 4, n: "Height / Zoom", p: "Settings → Camera → Custom", v: "20 / 0–4 by screen size (2–4 on big TVs)", s: ["doteFC"] },
+      { c: 4, n: "Camera Shake Visuals", p: "Settings → Camera", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], s: ["doteFC", "destFC"] },
+      { c: 4, n: "Power Shot Zoom", p: "Settings → Camera", v: "On", s: ["doteFC"] },
+      { c: 1, n: "Shot Assistance", p: "Settings → Controller", v: { fps: "Assisted", vis: "Assisted", comp: "Precision", cine: "Assisted" }, w: "Precision rewards good aim; Assisted is more consistent.", s: ["doteFC"] },
+      { c: 1, n: "Auto Shots / Assisted Headers", p: "Settings → Controller", v: "Off / Off", s: ["doteFC"] },
+      { c: 3, n: "Through Pass / Lobbed Through Pass", p: "Settings → Controller", v: "Semi / Semi", s: ["doteFC"] },
+      { c: 3, n: "Ground Pass / Cross / Lob Pass Assistance", p: "Settings → Controller", v: "Assisted", s: ["doteFC"] },
+      { c: 3, n: "Pass Receiver Lock", p: "Settings → Controller", v: "Late", s: ["doteFC"] },
+      { c: 3, n: "Defending", p: "Settings → Controller", v: "Advanced Defending, Pass Block Assistance On", s: ["doteFC"] },
+      { c: 3, n: "Professional Fouls", p: "Settings → Controller", v: "On", s: ["doteFC"] },
+      { c: 3, n: "Auto Switching", p: "Settings → Controller", v: "Air Balls and Loose Balls, Move Assistance None", s: ["doteFC"] },
+      { c: 3, n: "Right Stick Switching", p: "Settings → Controller", v: "Player Relative, sensitivity 5–7", s: ["doteFC"] },
+      { c: 3, n: "Save Assistance", p: "Settings → Controller", v: "Semi", s: ["doteFC"] },
+      { c: 3, n: "Analog Sprint", p: "Settings → Controller", v: "Off", s: ["destFC"] },
+      { c: 3, n: "Trigger Effect", p: "Settings → Controller", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], plat: PS, s: ["destFC"] }
+    ]
+  },
+  {
+    id: "rainbow-six-siege", name: "Rainbow Six Siege X", short: "Siege X", color: "#d8d8ff",
+    on: ["ps5", "ps5pro", "xbox"],
+    perf: {
+      ps5: ["120 fps target", "Core Siege targets 120 fps in Performance mode with a 120Hz display and output; Quality mode targets 60. Dual Front runs at 60.", ["alvR6", "u7R6"]],
+      ps5pro: ["120 fps target", "Same targets as PS5: 120 fps Performance, 60 fps Quality, Dual Front at 60.", ["u7R6"]],
+      xbox: ["120 fps target", "Series X and Series S both list a 120 fps Performance target for Core Siege.", ["u7R6"]]
+    },
+    rows: [
+      { c: 0, n: "Display mode", p: "Settings → Display", v: { fps: "Performance (120 fps)", vis: "Quality (60 fps)", comp: "Performance (120 fps)", cine: "Quality (60 fps)" }, pickFor: ["vis", "cine"], s: ["alvR6"] },
+      { c: 0, n: "Enable 120 Hz Output", p: "PS5 Settings → Screen and Video → Video Output", v: { fps: "On", vis: "Optional", comp: "On", cine: "Optional" }, plat: PS, w: "Without it the game stays at 60 fps.", s: ["honeR6"] },
+      { c: 0, n: "Field of View", p: "Settings → Display", v: { fps: "82–90", vis: "82–90", comp: "90", cine: "82" }, pickFor: ["cine"], w: "The slider runs 60 to 90.", s: ["tsR6", "skR6"] },
+      { c: 0, n: "Motion Blur", p: "Settings → Display", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], s: ["tsR6"] },
+      { c: 1, n: "Look Around Speed", p: "Settings → Controls", v: "50–60", s: ["tsR6"] },
+      { c: 1, n: "Horizontal / Vertical multiplier", p: "Settings → Controls", v: "1.0 / 1.0 (add 5–10% vertical only if needed)", s: ["tsR6"] },
+      { c: 1, n: "ADS sensitivity", p: "Settings → Controls", v: "45–55, lower than hipfire", s: ["tsR6"] },
+      { c: 1, n: "Left / Right Stick Deadzone", p: "Settings → Controls", d: "12–15", v: "5 / 5 if your controller doesn't drift", s: ["tsR6"] },
+      { c: 1, n: "Response curve", p: "Settings → Controls", v: "Linear", s: ["tsR6"] },
+      { c: 1, n: "Aim assist", p: "Settings → Controls", v: "On (Standard)", s: ["tsR6"] },
+      { c: 1, n: "Vibration", p: "Settings → Controls", v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["cine"], s: ["tsR6"] }
+    ]
+  },
+  {
+    id: "forza-horizon-6", name: "Forza Horizon 6", short: "FH6", color: "#ff8a3d",
+    on: ["xbox"],
+    perf: {
+      xbox: ["30 or 60 fps", "Series X: Quality is native 4K at 30 fps, Performance is dynamic 4K at 60. Series S: 1440p/30 or 1080p/60.", ["trxFH"]]
+    },
+    note: "Forza Horizon 6 comes to PS5 on January 26, 2027 (Premium early access January 21), with a 4K/30 Quality mode and a 60 fps Performance mode. We'll add PS5 settings at launch.",
+    noteSrc: ["forzaNet"],
+    rows: [
+      { c: 0, n: "Graphics Mode", p: "Settings → Video", v: { fps: "Performance (60 fps)", vis: "Quality (4K/30)", comp: "Performance (60 fps)", cine: "Quality (4K/30)" }, w: "Quality is best for photo mode and cruising; Performance for racing.", s: ["phFH", "trxFH"] },
+      { c: 0, n: "HDR", p: "Settings → Video", v: "On, if your TV is calibrated", s: ["phFH"] },
+      { c: 0, n: "Motion Blur", p: "Settings → Video", v: { fps: "Off", vis: "Low", comp: "Off", cine: "Low" }, s: ["phFH"] },
+      { c: 4, n: "Camera Shake", p: "Settings → Video", v: { fps: "Low", vis: "Low", comp: "Low", cine: "Default" }, pickFor: ["cine"], s: ["phFH"] },
+      { c: 6, n: "Proximity Radar", p: "Settings → HUD", v: "On", w: "Most useful in cockpit, hood or bumper cameras.", s: ["phFH"] },
+      { c: 2, n: "Braking Assist / ABS", p: "Settings → Difficulty", v: "Off / On to start", s: ["phFH"] },
+      { c: 2, n: "Steering", p: "Settings → Difficulty", v: { fps: "Standard", vis: "Standard", comp: "Simulation", cine: "Standard" }, w: "Standard is easier on a controller.", s: ["phFH"] },
+      { c: 2, n: "Traction / Stability Control", p: "Settings → Difficulty", v: "Off / Off (traction on for high-power RWD cars if needed)", s: ["phFH"] },
+      { c: 2, n: "Shifting", p: "Settings → Difficulty", v: { fps: "Manual", vis: "Manual", comp: "Manual with Clutch", cine: "Manual" }, s: ["phFH"] },
+      { c: 2, n: "Driving Line / Damage / Rewind", p: "Settings → Difficulty", v: "Braking Only / Cosmetic / On", s: ["phFH"] },
+      { c: 2, n: "Steering Axis Deadzone Inside / Outside", p: "Settings → Advanced Controls", v: "0 / 95", s: ["dexFH"] },
+      { c: 2, n: "Vibration", p: "Settings → Advanced Controls", v: "On", s: ["dexFH"] }
+    ]
+  },
+  {
+    id: "minecraft", name: "Minecraft", short: "Minecraft", color: "#7bd34a",
+    on: ["ps5", "ps5pro", "xbox", "switch2"],
+    perf: {
+      ps5: ["Vibrant Visuals", "Bedrock on PS5 supports the Vibrant Visuals graphics mode: directional lighting, volumetric fog and more.", ["mcVV"]],
+      ps5pro: ["Vibrant Visuals", "Same Vibrant Visuals graphics mode as PS5.", ["mcVV"]],
+      xbox: ["Vibrant Visuals", "Supported on Series X and Series S. On Xbox, smoother play may cost some render distance.", ["mcVV", "wcMC"]],
+      switch2: ["Performance or Quality", "Native Switch 2 edition (Oct 27, 2026). Performance aims for 60 fps; Quality runs about 30–40 fps with Vibrant Visuals, better lighting and longer render distance.", ["tvMC"]]
+    },
+    rows: [
+      { c: 0, n: "Graphics mode", p: "Settings → Video", v: { fps: "Fancy (Vibrant Visuals off)", vis: "Vibrant Visuals", comp: "Fancy (Vibrant Visuals off)", cine: "Vibrant Visuals" }, pickFor: ["fps", "comp"], plat: HOME, s: ["skVV"] },
+      { c: 0, n: "Graphics mode", p: "Settings → Video", v: { fps: "Performance", vis: "Quality", comp: "Performance", cine: "Quality" }, plat: ["switch2"], s: ["tvMC"] },
+      { c: 0, n: "Shadows, point lights, fog, reflections", p: "Settings → Video → Vibrant Visuals Options", v: { fps: "Low", vis: "Ultra", comp: "Low", cine: "Ultra" }, s: ["skVV"] },
+      { c: 0, n: "Upscaling Mode", p: "Settings → Video → Vibrant Visuals Options", v: { fps: "Bilinear", vis: "TAAU", comp: "Bilinear", cine: "TAAU" }, s: ["skVV"] },
+      { c: 0, n: "Bloom", p: "Settings → Video → Vibrant Visuals Options", v: "100%", s: ["skVV"] },
+      { c: 0, n: "Render distance", p: "Settings → Video", v: { fps: "Lower until smooth", vis: "As high as stays smooth", comp: "Lower until smooth", cine: "As high as stays smooth" }, pickFor: ["fps", "vis", "comp", "cine"], s: ["wcMC"] }
+    ]
+  }
+);
