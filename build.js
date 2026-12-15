@@ -63,10 +63,20 @@ function page({ slug, title, desc, pageData, main, crumbs, base }) {
       <span><b>Dialed In</b><small>by ${esc(S.brand)}</small></span>
     </a>
     <nav aria-label="Main">
-      <a class="hide-s" href="${a}${R.href()}#games">Games</a>
-      <a class="hide-s" href="${a}${R.href()}#creator">${esc(S.brand)}</a>
+      <a class="hide-s" href="${a}${R.href("games")}">All guides</a>
+      <a class="hide-s" href="${a}${R.href()}#games">Top 20</a>
+      <a class="hide-s" href="${a}${R.href()}#creator">Follow</a>
       <button type="button" class="iconbtn" data-search aria-label="Search games">${R.icon("search", 20)} <span class="hide-s">Search</span> <kbd class="hide-s">/</kbd></button>
       <span class="soc">${socialLinks("iconbtn")}</span>
+      <details class="mnav"><summary class="iconbtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
+        <div class="mpanel">
+          <a href="${a}${R.href("games")}">All guides</a>
+          <a href="${a}${R.href()}#games">Top 20 by console</a>
+          <a href="${a}${R.href()}#how">How we verify</a>
+          <b>Follow ${esc(S.brand)}</b>
+          ${S.socials.map(s => `<a href="${esc(s.url)}" rel="me noopener noreferrer">${R.icon(s.id, 18)} ${esc(s.name)}</a>`).join("")}
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -76,7 +86,7 @@ ${main}
 <footer><div class="wrap fg">
   <div><b>${esc(brandName)}</b><p>The best settings for the games everyone's playing, by goal, for PS5, PS5 Pro, Xbox Series X|S and Switch 2. Every value is sourced and dated. Last checked ${esc(S.verified)}.</p><p>Not affiliated with any game publisher, console maker or sports team. Game names belong to their owners.</p></div>
   <div><b>Follow</b><ul>${S.socials.map(s => `<li><a href="${esc(s.url)}" rel="me noopener noreferrer">${esc(s.name)} · ${esc(s.handle)}</a></li>`).join("")}</ul></div>
-  <div><b>Site</b><ul><li><a href="${a}${R.href()}#games">All games</a></li><li><a href="${a}${R.href()}#how">How we verify</a></li><li><a href="${esc(S.repo)}/issues/new" rel="noopener noreferrer">Report a problem</a></li><li><a href="${a}sitemap.xml">Sitemap</a></li></ul></div>
+  <div><b>Site</b><ul><li><a href="${a}${R.href("games")}">All guides</a></li><li><a href="${a}${R.href()}#games">Top 20 by console</a></li><li><a href="${a}${R.href()}#how">How we verify</a></li><li><a href="${esc(S.repo)}/issues/new" rel="noopener noreferrer">Report a problem</a></li><li><a href="${a}sitemap.xml">Sitemap</a></li></ul></div>
 </div></footer>
 <dialog id="search" aria-label="Search games">
   <div class="sbox"><label class="sr" for="sq">Search games</label><input id="sq" type="search" placeholder="Search games" autocomplete="off"><button type="button" class="btn" id="sclose">Close</button></div>
@@ -106,6 +116,11 @@ const files = [], sitemap = [];
   </div>
   <div class="panel" id="feature">${R.feature(p, gl)}</div>
 </div></section>
+<section class="band allg"><div class="wrap">
+  <div class="sh"><h2>Every full guide</h2><a class="btn" href="${R.href("games")}">All guides with console filters →</a></div>
+  <p class="src">${G.length} games, every console they're on. Pick one to see how it runs on each console.</p>
+  <div class="grid">${R.allGuides(null)}</div>
+</div></section>
 <section class="band" id="games"><div class="wrap">
   <div class="sh"><h2 id="listh">Top 20 on ${esc(R.pname(p))}</h2>
     <div class="filters"><label class="chk"><input type="checkbox" id="ready"> Full guides only</label><label class="sr" for="q">Filter this list</label><input id="q" class="chk" type="search" placeholder="Filter this list"></div></div>
@@ -132,6 +147,31 @@ const files = [], sitemap = [];
     pageData: { type: "home" }, main
   }));
   files.push("index.html"); sitemap.push("");
+}
+
+/* all guides page */
+{
+  const filters = [["", "All consoles"], ...S.platforms.map(p => [p.id, p.name])];
+  out("games.html", page({
+    slug: "games",
+    title: `All game settings guides: PS5, Xbox and Switch 2 · Dialed In`,
+    desc: `Every full settings guide on Dialed In by ${S.brand}: ${G.map(g => g.short).join(", ")}. Filter by PS5, PS5 Pro, Xbox Series X|S or Switch 2.`,
+    pageData: { type: "games" },
+    crumbs: [["Games", ""], ["All guides", "games"]],
+    main: `<section class="hero"><div class="wrap hh1">
+  <p class="crumbs"><a href="${R.href()}">Games</a> / All guides</p>
+  <h1>All guides</h1>
+  <p class="lede">Every game with a full settings guide. Filter by your console, then pick a game.</p>
+  <div class="lbl">Filter by console</div>
+  <div class="seg" id="gfilter" role="group" aria-label="Filter by console">${filters.map(([id, n]) => `<button type="button" data-f="${id}" aria-pressed="${id === ""}">${esc(n)}</button>`).join("")}</div>
+</div></section>
+<section class="band"><div class="wrap">
+  <p class="src" id="gcount">${G.length} full guides</p>
+  <div class="grid" id="allgrid">${R.allGuides(null)}</div>
+  <p class="empty">More guides are on the way. Missing a game? <a href="${esc(S.repo)}/issues/new?title=${encodeURIComponent("Guide request: ")}" rel="noopener noreferrer">Request it</a>.</p>
+</div></section>`
+  }));
+  files.push("games.html"); sitemap.push("games");
 }
 
 /* game overview + game-on-console pages */

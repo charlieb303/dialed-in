@@ -66,7 +66,7 @@
 
     const platButtons = cur => S.platforms.map(p => `<button type="button" id="p-${p.id}" data-p="${p.id}" aria-pressed="${p.id === cur}">${esc(p.name)}</button>`).join("");
     const platLinks = (g, cur) => g.on.map(pid => `<a href="${href(g.id, pid)}" id="p-${pid}" ${pid === cur ? 'aria-current="page"' : ""}>${esc(pname(pid))}</a>`).join("");
-    const goalButtons = cur => S.goals.map(x => `<button type="button" id="g-${x.id}" data-g="${x.id}" aria-pressed="${x.id === cur}">${esc(x.name)}</button>`).join("");
+    const goalButtons = (cur, pre) => S.goals.map(x => `<button type="button" id="${pre || "g"}-${x.id}" data-g="${x.id}" aria-pressed="${x.id === cur}">${esc(x.name)}</button>`).join("");
     const goalPicker = gl => `<div class="lbl">Your goal</div><div class="seg" id="goals" role="group" aria-label="Goal">${goalButtons(gl)}</div><div class="goalnote" id="goalnote">${esc(goal(gl).blurb)}</div>`;
 
     function numbering(g, p) {
@@ -74,7 +74,7 @@
       return { used, nums: Object.fromEntries(used.map((u, i) => [u, i + 1])) };
     }
     const refs = (ids, nums) => ids && ids.length ? `<sup>${ids.map(id => `<a href="#src-${id}" title="${esc(SRC[id][0])}">${nums[id]}</a>`).join(",")}</sup>` : "";
-    const srcList = (ids) => `<div class="srcs"><h2>Sources</h2><ol>${ids.map(u => `<li id="src-${u}"><a href="${esc(SRC[u][1])}" ${ext_}>${esc(SRC[u][0])}</a></li>`).join("")}</ol></div>`;
+    const srcList = (ids) => `<div class="srcs" id="srcs"><h2>Sources</h2><ol>${ids.map(u => `<li id="src-${u}"><a href="${esc(SRC[u][1])}" ${ext_}>${esc(SRC[u][0])}</a></li>`).join("")}</ol></div>`;
 
     function gameHero(g, p, gl) {
       const { nums } = numbering(g, p), perf = g.perf[p];
@@ -107,12 +107,14 @@
           if (compare) return `<tr>${name}${S.goals.map(x => `<td class="v" data-l="${esc(x.name)}"><span class="${changed(r, x.id) ? "chg" : ""}">${esc(val(r, x.id))}</span>${isPick(r, x.id) ? `<span class="tag">our pick</span>` : ""}</td>`).join("")}</tr>`;
           return `<tr>${name}<td class="v" data-l="Set to"><span class="${changed(r, gl) ? "chg" : ""}">${esc(val(r, gl))}</span>${isPick(r, gl) ? `<span class="tag">our pick</span>` : ""}${refs(r.s, nums)}</td><td data-l="Default">${r.d !== undefined ? esc(r.d) : ""}</td><td class="why" data-l="Why">${r.w ? esc(r.w) : ""}</td></tr>`;
         }).join("");
-        return `<section class="cat"><h2>${esc(c)}</h2><div class="tw"><table class="stack"><thead>${head}</thead><tbody>${body}</tbody></table></div></section>`;
+        return `<section class="cat" id="c-${ci}"><h2>${esc(c)}</h2><div class="tw"><table class="stack"><thead>${head}</thead><tbody>${body}</tbody></table></div></section>`;
       }).join("");
       const missing = S.cats.filter((c, ci) => !rows.some(r => r.c === ci));
       const others = g.on.filter(x => x !== p);
       const nCats = S.cats.filter((c, ci) => rows.some(r => r.c === ci)).length;
-      return `<div class="summary">
+      const jumps = S.cats.map((c, ci) => rows.some(r => r.c === ci) ? `<a href="#c-${ci}">${esc(c.replace(" & display", "").replace("Movement & controls", "Controls").replace("TV & console", "TV"))}</a>` : "").join("");
+      return `<div class="gbar" id="gbar"><div class="seg seg-s" id="goals2" role="group" aria-label="Goal">${goalButtons(gl, "g2")}</div><nav class="jump" aria-label="Jump to section">${jumps}<a href="#srcs">Sources</a></nav></div>
+        <div class="summary">
           <div><b>${rows.length}</b><span>settings for ${esc(pname(p))}</span></div>
           <div><b>${nCats} of ${S.cats.length}</b><span>categories covered</span></div>
           <div><b>${used.length}</b><span>linked sources</span></div>
@@ -128,7 +130,20 @@
         ${cats}
         ${missing.length ? `<p class="empty">Not verified yet for this game: ${missing.map(esc).join(", ")}.</p>` : ""}
         ${others.length ? `<nav class="others" aria-label="Other consoles">${others.map(o => `<a class="btn" href="${href(g.id, o)}">${esc(g.short)} on ${esc(pname(o))}</a>`).join("")}</nav>` : ""}
+        ${moreGuides(g, p)}
         ${srcList(used)}`;
+    }
+
+    /* tile for a finished guide; p = console page to link to, or none for the overview page */
+    const guideTile = (g, p) => `<a class="tile ready" href="${href(g.id, p)}" data-on="${g.on.join(" ")}">${gcover(g)}<span class="meta"><span class="t">${esc(g.name)}</span><span class="st">${p ? `${rowsFor(g, p).length} settings for ${esc(pname(p))}` : esc(g.on.map(pname).join(" · "))}</span></span></a>`;
+    const allGuides = p => G.filter(g => !p || g.on.includes(p)).map(g => guideTile(g, p)).join("");
+
+    function moreGuides(g, p) {
+      const pool = G.filter(x => x.id !== g.id && (!p || x.on.includes(p)));
+      if (!pool.length) return "";
+      const start = G.indexOf(g) % pool.length;
+      const pick = pool.slice(start).concat(pool.slice(0, start)).slice(0, 4);
+      return `<section class="more"><div class="sh"><h2>More guides${p ? ` for ${esc(pname(p))}` : ""}</h2><a class="btn" href="${href("games")}">All guides →</a></div><div class="grid">${pick.map(x => guideTile(x, p)).join("")}</div></section>`;
     }
 
     function overview(g) {
@@ -144,7 +159,7 @@
           <div class="cards">${g.on.map(p => {
             const perf = g.perf[p];
             return `<article class="card"><h2>${esc(pname(p))}</h2><div class="big">${esc(perf[0])}</div><p>${esc(perf[1])}${refs(perf[2], nums)}</p><a class="cta" href="${href(g.id, p)}">${rowsFor(g, p).length} settings →</a></article>`;
-          }).join("")}</div>${ids.length ? srcList(ids) : ""}`
+          }).join("")}</div>${moreGuides(g, null)}${ids.length ? srcList(ids) : ""}`
       };
     }
 
@@ -162,7 +177,7 @@
         .concat([`${S.url}${href(g.id, p).replace(ext, "")}`]).join("\n");
     }
 
-    return { esc, ext_, pname, goal, game, rowsFor, href, goalHash, totalRows, icon, cover, gcover, feature, grid, platButtons, platLinks, goalButtons, goalPicker, gameHero, gameBody, overview, searchItems, copyText };
+    return { allGuides, guideTile, moreGuides, esc, ext_, pname, goal, game, rowsFor, href, goalHash, totalRows, icon, cover, gcover, feature, grid, platButtons, platLinks, goalButtons, goalPicker, gameHero, gameBody, overview, searchItems, copyText };
   }
 
   if (typeof module !== "undefined") { module.exports = make; return; }
@@ -188,6 +203,12 @@
 
   function paint() {
     if ($("goals")) { $("goals").innerHTML = R.goalButtons(st.goal); $("goalnote").textContent = R.goal(st.goal).blurb; }
+    if (PAGE.type === "games") {
+      const f = st.gfilter || "";
+      $("gfilter").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+      $("allgrid").innerHTML = R.allGuides(f || null);
+      $("gcount").textContent = `${$("allgrid").children.length} full guides${f ? " on " + R.pname(f) : ""}`;
+    }
     if (PAGE.type === "home") {
       $("plats").innerHTML = R.platButtons(st.plat);
       $("feature").innerHTML = R.feature(st.plat, st.goal);
@@ -209,11 +230,13 @@
     $("q").addEventListener("input", () => { $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready); });
     $("ready").addEventListener("change", () => { st.ready = $("ready").checked; save(); $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready); });
   }
-  if ($("goals")) $("goals").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    st.goal = b.dataset.g; save(); paint();
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-g]"); if (!b) return;
+    st.goal = b.dataset.g; save();
+    const y = window.scrollY; paint(); window.scrollTo(0, y);
     if (PAGE.type === "game") history.replaceState(null, "", "#" + R.goalHash[st.goal]);
   });
+  if (PAGE.type === "games") $("gfilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.gfilter = b.dataset.f; save(); paint(); });
 
   /* quick search */
   const dlg = $("search"), sq = $("sq"), res = $("res");
