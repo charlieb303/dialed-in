@@ -1,4 +1,4 @@
-# Dialed In
+# Dialed In by charlieb303
 
 The best settings for the most popular console games, organized by goal:
 **Max FPS**, **Best visuals**, **Competitive aim** and **Cinematic**.
@@ -14,7 +14,9 @@ and shows when it was last checked.
 | `data/games.js` | All the content: games, settings, top-20 lists and sources. **This is the file you edit.** |
 | `build.js` | Writes every page from the data file. Run `node build.js` after editing the data. |
 | `app.js` | Shared page logic: used by the build and by the browser when you switch console or goal. |
-| `site.css` | The design. |
+| `site.css` | The design (Vikings purple and gold, dark-first). |
+| `*.woff2`, `FONTS-LICENSE.txt` | Self-hosted fonts (Inter, Chakra Petch) and their open-font license. |
+| `favicon.svg` | The tab icon. |
 | `index.html`, `gta-6.html`, `gta-6-ps5.html`… | Generated pages. Don't edit these by hand; rebuild instead. |
 | `sitemap.xml`, `robots.txt`, `404.html` | Generated for search engines and missing pages. |
 
@@ -43,6 +45,14 @@ Copy one of the game blocks in `data/games.js` (for example, the `fortnite` one)
 
 After that, add the game's `id` next to its name in the `TOP` lists so its tile links to the guide,
 then run `node build.js` and upload the changed files.
+
+## Security
+
+- The site is static: no logins, forms, database or server code, so there is nothing to break into.
+- Every page sets a strict Content Security Policy: it runs only its own scripts, styles and fonts and loads nothing from other sites. No trackers, no ads, no outside fonts.
+- Links to other sites open with `noopener noreferrer`; the referrer policy is `strict-origin-when-cross-origin`.
+- GitHub Pages serves the site over HTTPS only.
+- Keep two-factor authentication on for the GitHub account, since anyone who can push to this repo can change the site.
 
 ## Search engines
 

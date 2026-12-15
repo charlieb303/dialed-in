@@ -12,14 +12,20 @@ const EXT = process.env.EXT || "";
 const R = require("./app.js")(S, G, T, SRC, EXT);
 const esc = R.esc;
 const out = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
-const urlFor = slug => S.url + (slug ? slug : "");
+const urlFor = slug => S.url + (slug || "");
 const isoDate = new Date(S.verified + " 12:00").toISOString().slice(0, 10);
+const brandName = `Dialed In by ${S.brand}`;
 
-function page({ slug, title, desc, pageData, pickers, main, crumbs, base }) {
+/* Security: the site runs only its own files. No outside scripts, fonts, frames or forms. */
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests";
+
+const socialLinks = cls => S.socials.map(s => `<a class="${cls || ""}" href="${esc(s.url)}" rel="me noopener noreferrer" aria-label="${esc(s.name)}: ${esc(s.handle)}" title="${esc(s.name)}">${R.icon(s.id)}</a>`).join("");
+
+function page({ slug, title, desc, pageData, main, crumbs, base }) {
   const a = base || "";
   const ld = [{
-    "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc,
-    url: urlFor(slug), dateModified: isoDate, publisher: { "@type": "Organization", name: "Dialed In" }
+    "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc, url: urlFor(slug), dateModified: isoDate,
+    publisher: { "@type": "Organization", name: brandName, url: S.url, sameAs: S.socials.map(s => s.url) }
   }];
   if (crumbs) ld.push({
     "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -30,37 +36,52 @@ function page({ slug, title, desc, pageData, pickers, main, crumbs, base }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="author" content="${esc(S.brand)}">
+<meta name="theme-color" content="#4f2683">
 <link rel="canonical" href="${urlFor(slug)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dialed In">
+<meta property="og:site_name" content="${esc(brandName)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${urlFor(slug)}">
 <meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="${a}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${a}chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${a}site.css">
-<script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld).replace(/</g, "\\u003c")}</script>
 </head>
-<body>
-<header class="hero">
-  <div class="wrap top">
-    <a class="logo" href="${a}${R.href()}" aria-label="Dialed In home">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#fff" stroke-width="3"/><circle cx="17" cy="17" r="4" fill="#fff"/><path d="M17 17 L26 8" stroke="#ff6a4d" stroke-width="4" stroke-linecap="round"/></svg>
-      Dialed In
+<body data-page="${esc(JSON.stringify(Object.assign({ ext: EXT }, pageData)))}">
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="${a}${R.href()}" aria-label="${esc(brandName)}, home">
+      <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#4f2683" stroke="#ffc62f" stroke-width="3"/><circle cx="17" cy="17" r="4" fill="#fff"/><path d="M17 17 L26 8" stroke="#ffc62f" stroke-width="4" stroke-linecap="round"/></svg>
+      <span><b>Dialed In</b><small>by ${esc(S.brand)}</small></span>
     </a>
-    <nav><a href="${a}${R.href()}">Games</a><a href="${a}${R.href()}#how">How we verify</a></nav>
+    <nav aria-label="Main">
+      <a class="hide-s" href="${a}${R.href()}#games">Games</a>
+      <a class="hide-s" href="${a}${R.href()}#creator">${esc(S.brand)}</a>
+      <button type="button" class="iconbtn" data-search aria-label="Search games">${R.icon("search", 20)} <span class="hide-s">Search</span> <kbd class="hide-s">/</kbd></button>
+      <span class="soc">${socialLinks("iconbtn")}</span>
+    </nav>
   </div>
-  ${pickers ? `<div class="wrap" style="padding-bottom:22px">${pickers}</div>` : ""}
 </header>
 <main>
 ${main}
 </main>
-<footer><div class="wrap"><b>Dialed In</b> · Settings last checked ${esc(S.verified)} · Not affiliated with any game publisher or console maker. Game names belong to their owners.</div></footer>
+<footer><div class="wrap fg">
+  <div><b>${esc(brandName)}</b><p>The best settings for the games everyone's playing, by goal, for PS5, PS5 Pro, Xbox Series X|S and Switch 2. Every value is sourced and dated. Last checked ${esc(S.verified)}.</p><p>Not affiliated with any game publisher, console maker or sports team. Game names belong to their owners.</p></div>
+  <div><b>Follow</b><ul>${S.socials.map(s => `<li><a href="${esc(s.url)}" rel="me noopener noreferrer">${esc(s.name)} · ${esc(s.handle)}</a></li>`).join("")}</ul></div>
+  <div><b>Site</b><ul><li><a href="${a}${R.href()}#games">All games</a></li><li><a href="${a}${R.href()}#how">How we verify</a></li><li><a href="${esc(S.repo)}/issues/new" rel="noopener noreferrer">Report a problem</a></li><li><a href="${a}sitemap.xml">Sitemap</a></li></ul></div>
+</div></footer>
+<dialog id="search" aria-label="Search games">
+  <div class="sbox"><label class="sr" for="sq">Search games</label><input id="sq" type="search" placeholder="Search games" autocomplete="off"><button type="button" class="btn" id="sclose">Close</button></div>
+  <ul class="res" id="res"></ul>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
-<script>window.PAGE=${JSON.stringify(Object.assign({ ext: EXT }, pageData))};</script>
 <script src="${a}data/games.js"></script>
 <script src="${a}app.js"></script>
 </body>
@@ -68,49 +89,46 @@ ${main}
 `;
 }
 
-const goalPicker = gl => `<div class="lbl">Your goal</div>
-  <div class="pick" id="goals" role="group" aria-label="Goal">${R.goalButtons(gl)}</div>
-  <div class="goalnote" id="goalnote">${esc(R.goal(gl).blurb)}</div>`;
-
-const files = [];
-const sitemap = [];
+const files = [], sitemap = [];
 
 /* home */
 {
   const p = "ps5", gl = "fps";
-  const main = `<section class="home-hero">
-  <div class="wrap hh">
-    <div>
-      <h1>The best settings for the games everyone's playing</h1>
-      <p>Pick your console and what you care about. Get the exact graphics, aiming, vehicle, camera and audio settings, each one checked against its source and dated.</p>
-    </div>
-    <div class="panel" id="feature">${R.feature(p, gl)}</div>
+  const main = `<section class="hero"><div class="wrap hh">
+  <div>
+    <h1>The best settings for the games everyone's playing</h1>
+    <p class="lede">Pick your console and what you care about. Get the exact graphics, aiming, vehicle, camera and audio settings, every one sourced and dated.</p>
+    <div class="lbl">Your console</div>
+    <div class="seg" id="plats" role="group" aria-label="Console">${R.platButtons(p)}</div>
+    ${R.goalPicker(gl)}
+    <div class="stats"><div><b>${G.length}</b>full guides</div><div><b>${R.totalRows()}</b>settings</div><div><b>4</b>consoles</div><div><b>${esc(S.verified.replace(/, \d+$/, ""))}</b>last checked</div></div>
   </div>
-</section>
-<section class="band">
-  <div class="wrap">
-    <div class="sh"><h2 id="listh">Top 20 on ${esc(R.pname(p))}</h2><input id="q" type="search" placeholder="Search games" aria-label="Search games"></div>
-    <p class="src" id="listsrc">${esc(T.ps.note)}</p>
-    <div class="grid" id="grid">${R.grid(p, "")}</div>
+  <div class="panel" id="feature">${R.feature(p, gl)}</div>
+</div></section>
+<section class="band" id="games"><div class="wrap">
+  <div class="sh"><h2 id="listh">Top 20 on ${esc(R.pname(p))}</h2>
+    <div class="filters"><label class="chk"><input type="checkbox" id="ready"> Full guides only</label><label class="sr" for="q">Filter this list</label><input id="q" class="chk" type="search" placeholder="Filter this list"></div></div>
+  <p class="src" id="listsrc">${esc(T.ps.note)}</p>
+  <div class="grid" id="grid">${R.grid(p, "", false)}</div>
+</div></section>
+<section class="band creator" id="creator"><div class="wrap">
+  <h2>Made by ${esc(S.brand)}</h2>
+  <p>Dialed In is built and checked by ${esc(S.brand)}. Watch the breakdowns, catch the streams, and shop Rebel Trading Cards.</p>
+  <div class="links">${S.socials.map(s => `<a href="${esc(s.url)}" rel="me noopener noreferrer"><span class="ic">${R.icon(s.id, 24)}</span><span><b>${esc(s.name)}</b><span>${esc(s.blurb)} · ${esc(s.handle)}</span></span></a>`).join("")}</div>
+</div></section>
+<section class="band how" id="how"><div class="wrap">
+  <h2>How we verify</h2>
+  <div class="steps">
+    <div><b>Sourced</b>Every value links to the guide, patch note or tech analysis it came from.</div>
+    <div><b>Dated</b>Each page shows when it was last checked. Patches change settings, so we re-check.</div>
+    <div><b>Labelled</b>Where a value is our own call rather than a source's, it's tagged "our pick".</div>
+    <div><b>Fixable</b>Spot something out of date? Every guide has a "Report outdated setting" button.</div>
   </div>
-</section>
-<section class="band how" id="how">
-  <div class="wrap">
-    <h2>How we verify</h2>
-    <div class="steps">
-      <div><b>Sourced</b>Every value links to the guide, patch note or tech analysis it came from.</div>
-      <div><b>Dated</b>Each game page shows when it was last checked. Patches change settings, so we re-check.</div>
-      <div><b>Labelled</b>Where a value is our own call rather than a source's, it's tagged "our pick".</div>
-      <div><b>Your console</b>Every game has its own page for each console it's on, with only the settings that console has.</div>
-    </div>
-  </div>
-</section>`;
-  const pickers = `<div class="lbl" style="margin-top:4px">Your console</div>
-  <div class="pick" id="plats" role="group" aria-label="Console">${R.platButtons(p)}</div>${goalPicker(gl)}`;
+</div></section>`;
   out("index.html", page({
-    slug: "", title: "Dialed In: best console game settings for PS5, Xbox and Switch 2",
-    desc: "The best settings for the most popular console games, by goal: max FPS, best visuals, competitive aim or cinematic. Graphics, aiming, vehicles, camera and audio, every value sourced and dated.",
-    pageData: { type: "home" }, pickers, main
+    slug: "", title: `${brandName}: best console game settings for PS5, Xbox and Switch 2`,
+    desc: `The best settings for ${G.length} of the most popular console games, by goal: max FPS, best visuals, competitive aim or cinematic. Graphics, aiming, vehicles, camera and audio, every value sourced and dated.`,
+    pageData: { type: "home" }, main
   }));
   files.push("index.html"); sitemap.push("");
 }
@@ -124,9 +142,8 @@ for (const g of G) {
     title: `${g.name} best settings: ${consoles} · Dialed In`,
     desc: `How ${g.name} runs on ${consoles}, and the best graphics, aiming, vehicle, camera and audio settings for each. Checked ${S.verified}.`,
     pageData: { type: "overview", game: g.id },
-    pickers: `<div class="lbl" style="margin-top:4px">Pick your console</div><div class="pick" id="plats" aria-label="Console">${R.platLinks(g, null)}</div>`,
     crumbs: [["Games", ""], [g.short, g.id]],
-    main: `<div class="gh"><div class="wrap">${ov.head}</div></div><div class="band"><div class="wrap">${ov.body}</div></div>`
+    main: `<section class="hero gh"><div class="wrap">${ov.head}</div></section><div class="band"><div class="wrap">${ov.body}</div></div>`
   }));
   files.push(g.id + ".html"); sitemap.push(g.id);
 
@@ -138,26 +155,26 @@ for (const g of G) {
       title: `Best ${g.name} settings for ${R.pname(p)} (${S.verified.replace(/ \d+,/, "")}) · Dialed In`,
       desc: `${n} recommended ${g.name} settings for ${R.pname(p)}: graphics, aiming, vehicles, camera and audio, for max FPS, best visuals, competitive aim or cinematic play. Sourced and checked ${S.verified}.`,
       pageData: { type: "game", game: g.id, plat: p },
-      pickers: `<div class="lbl" style="margin-top:4px">Your console</div><div class="pick" id="plats" aria-label="Console">${R.platLinks(g, p)}</div>${goalPicker("fps")}`,
       crumbs: [["Games", ""], [g.short, g.id], [R.pname(p), slug]],
-      main: `<div class="gh"><div class="wrap" id="ghead">${R.gameHead(g, p)}</div></div><div class="band"><div class="wrap" id="gbody">${R.gameBody(g, p, "fps")}</div></div>`
+      main: `<section class="hero gh"><div class="wrap" id="ghead">${R.gameHero(g, p, "fps")}</div></section><div class="band"><div class="wrap" id="gbody">${R.gameBody(g, p, "fps", false)}</div></div>`
     }));
     files.push(slug + ".html"); sitemap.push(slug);
   }
 }
 
-/* 404: served at any address, so it uses the full site address for its files */
+/* 404: can be served at any address, so it uses the full site address for its files */
 out("404.html", page({
-  slug: "404", title: "Page not found · Dialed In", desc: "This page doesn't exist on Dialed In.",
-  pageData: { type: "404" }, base: S.url,
-  main: `<div class="band"><div class="wrap"><h1 style="font-size:40px;margin-bottom:12px">That page isn't here</h1><p>It may have moved when we gave every game its own page.</p><a class="cta" href="${S.url}">See all games</a></div></div>`
-}).replace(`href="${S.url}${R.href()}"`, `href="${S.url}"`));
+  slug: "404", title: `Page not found · ${brandName}`, desc: "This page doesn't exist on Dialed In.",
+  pageData: { type: "404", ext: "" }, base: S.url,
+  main: `<section class="hero"><div class="wrap hh"><div><h1>That page isn't here</h1><p class="lede">It may have moved when every game got its own page.</p><p><a class="cta" href="${S.url}">See all games</a></p></div></div></section>`
+}).split(`href="${S.url}./`).join(`href="${S.url}`));
 files.push("404.html");
 
+out("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#4f2683" stroke="#ffc62f" stroke-width="3"/><circle cx="17" cy="17" r="4" fill="#fff"/><path d="M17 17 L26 8" stroke="#ffc62f" stroke-width="4" stroke-linecap="round"/></svg>\n`);
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map(s => `  <url><loc>${urlFor(s)}</loc><lastmod>${isoDate}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${S.url}sitemap.xml\n`);
-console.log(`Built ${files.length} pages${EXT ? " (links end in " + EXT + ")" : ""}:`, files.join(", "));
+console.log(`Built ${files.length} pages${EXT ? " (links end in " + EXT + ")" : ""}.`);

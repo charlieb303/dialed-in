@@ -1,10 +1,11 @@
 /* Dialed In: shared page logic.
-   The build script (build.js) uses the same functions to write every page as real HTML,
-   and the browser uses them again when you switch console or goal. */
+   build.js uses these functions to write every page as real HTML, and the browser
+   reuses them when you switch console, goal or view. No outside scripts, no tracking. */
 (function () {
   function make(S, G, T, SRC, ext) {
     ext = ext || "";
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const ext_ = 'rel="noopener noreferrer"';
     const plat = id => S.platforms.find(p => p.id === id);
     const pname = id => plat(id).name;
     const goal = id => S.goals.find(g => g.id === id);
@@ -13,117 +14,171 @@
     const val = (r, g) => typeof r.v === "string" ? r.v : r.v[g];
     const rowsFor = (g, p) => g.rows.filter(r => !r.plat || r.plat.includes(p));
     const isPick = (r, g) => r.pick || (r.pickFor || []).includes(g);
+    const changed = (r, g) => r.d !== undefined && val(r, g) !== r.d;
     const href = (gid, pid) => !gid ? (ext ? "index" + ext : "./") : gid + (pid ? "-" + plat(pid).slug : "") + ext;
     const goalHash = { fps: "max-fps", vis: "best-visuals", comp: "competitive-aim", cine: "cinematic" };
+    const totalRows = () => G.reduce((n, g) => n + g.rows.length, 0);
+
+    /* simple generic icons (not platform logos) */
+    const ICON = {
+      youtube: '<path d="M8 6l10 6-10 6z" fill="currentColor"/>',
+      twitch: '<path d="M4 5h16v10l-4 4h-4l-3 3v-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 9v4M15 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      instagram: '<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="7.2" r="1.2" fill="currentColor"/>',
+      ebay: '<path d="M3 11l8-8h9v9l-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/>',
+      search: '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+      flag: '<path d="M6 21V4M6 4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+      copy: '<rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/>'
+    };
+    const icon = (id, size) => `<svg width="${size || 22}" height="${size || 22}" viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>`;
+
+    /* original cover art: game colour, brand purple, dial rings, short title */
+    let cvN = 0;
+    function cover(name, color, label) {
+      const id = "cv" + (++cvN);
+      const t = esc(label || name);
+      const fs = t.length > 12 ? 30 : t.length > 8 ? 38 : 46;
+      return `<div class="cover"><svg viewBox="0 0 320 180" role="img" aria-label="${esc(name)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${color}"/><stop offset=".62" stop-color="#4f2683"/><stop offset="1" stop-color="#1a0d2e"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/><circle cx="266" cy="46" r="92" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="20"/><circle cx="266" cy="46" r="48" fill="none" stroke="#ffc62f" stroke-opacity=".35" stroke-width="8"/><path d="M266 46 L314 8" stroke="#ffc62f" stroke-width="8" stroke-linecap="round" stroke-opacity=".8"/><path d="M0 138 L320 96 L320 180 L0 180Z" fill="#0f0819" fill-opacity=".45"/><text x="18" y="160" font-family="Chakra Petch, Inter, sans-serif" font-weight="700" font-size="${fs}" fill="#fff">${t}</text></svg></div>`;
+    }
+    const gcover = g => cover(g.name, g.color, g.short);
 
     function feature(p, gl) {
       const first = T[listKey(p)].list.find(x => x[1]);
       const g = game(first[1]), perf = g.perf[p];
       const all = rowsFor(g, p);
-      const rows = all.filter(r => r.d === undefined || val(r, gl) !== r.d).slice(0, 5);
-      return `<div class="ph"><h2>${esc(g.name)}</h2><span>${esc(pname(p))} · ${esc(goal(gl).name)}</span></div>
+      const rows = all.filter(r => r.d === undefined || changed(r, gl)).slice(0, 4);
+      return `${gcover(g)}<div class="ph"><h2>${esc(g.name)}</h2><span>${esc(pname(p))} · ${esc(goal(gl).name)}</span></div>
         ${perf ? `<div class="big">${esc(perf[0])}</div>` : ""}
         ${rows.map(r => `<div class="prow"><b>${esc(r.n)}</b><span class="pill">${esc(val(r, gl))}</span></div>`).join("")}
-        <a class="cta" href="${href(g.id, p)}">See all ${all.length} settings</a>`;
+        <a class="cta" href="${href(g.id, p)}">All ${all.length} settings →</a>`;
     }
 
-    function grid(p, q) {
+    function grid(p, q, onlyReady) {
       q = (q || "").trim().toLowerCase();
-      const items = T[listKey(p)].list.filter(x => x[0].toLowerCase().includes(q));
-      if (!items.length) return `<p class="empty">No game in this list matches "${esc(q)}".</p>`;
+      const items = T[listKey(p)].list.filter(x => x[0].toLowerCase().includes(q) && (!onlyReady || x[1]));
+      if (!items.length) return `<p class="empty">No game in this list matches${q ? ` "${esc(q)}"` : ""}.</p>`;
       return items.map(([name, id]) => {
         const g = id && game(id);
-        return g
-          ? `<a class="tile ready" href="${href(g.id, p)}"><span class="t">${esc(name)}</span><span class="st"><span class="dot" style="background:${g.color}"></span>Full guide · ${rowsFor(g, p).length} settings</span></a>`
-          : `<div class="tile"><span class="t">${esc(name)}</span><span class="st">Guide coming soon</span></div>`;
+        return g && g.on.includes(p)
+          ? `<a class="tile ready" href="${href(g.id, p)}">${gcover(g)}<span class="meta"><span class="t">${esc(name)}</span><span class="st">Full guide · ${rowsFor(g, p).length} settings</span></span></a>`
+          : `<div class="tile soon">${cover(name, "#6b5a8a")}<span class="meta"><span class="t">${esc(name)}</span><span class="st">Guide coming soon</span></span></div>`;
       }).join("");
     }
 
-    function platButtons(cur) {
-      return S.platforms.map(p => `<button type="button" id="p-${p.id}" data-p="${p.id}" aria-pressed="${p.id === cur}">${esc(p.name)}</button>`).join("");
-    }
-    function platLinks(g, cur) {
-      return g.on.map(pid => `<a href="${href(g.id, pid)}" id="p-${pid}" ${pid === cur ? 'aria-current="page"' : ""}>${esc(pname(pid))}</a>`).join("");
-    }
-    function goalButtons(cur) {
-      return S.goals.map(x => `<button type="button" id="g-${x.id}" data-g="${x.id}" aria-pressed="${x.id === cur}">${esc(x.name)}</button>`).join("");
-    }
+    const platButtons = cur => S.platforms.map(p => `<button type="button" id="p-${p.id}" data-p="${p.id}" aria-pressed="${p.id === cur}">${esc(p.name)}</button>`).join("");
+    const platLinks = (g, cur) => g.on.map(pid => `<a href="${href(g.id, pid)}" id="p-${pid}" ${pid === cur ? 'aria-current="page"' : ""}>${esc(pname(pid))}</a>`).join("");
+    const goalButtons = cur => S.goals.map(x => `<button type="button" id="g-${x.id}" data-g="${x.id}" aria-pressed="${x.id === cur}">${esc(x.name)}</button>`).join("");
+    const goalPicker = gl => `<div class="lbl">Your goal</div><div class="seg" id="goals" role="group" aria-label="Goal">${goalButtons(gl)}</div><div class="goalnote" id="goalnote">${esc(goal(gl).blurb)}</div>`;
 
     function numbering(g, p) {
-      const used = [...new Set([...g.perf[p][2], ...rowsFor(g, p).flatMap(r => r.s)])];
+      const used = [...new Set([...g.perf[p][2], ...(g.noteSrc || []), ...rowsFor(g, p).flatMap(r => r.s)])];
       return { used, nums: Object.fromEntries(used.map((u, i) => [u, i + 1])) };
     }
-    const refs = (ids, nums) => `<sup>${ids.map(id => `<a href="#src-${id}" title="${esc(SRC[id][0])}">${nums[id]}</a>`).join(",")}</sup>`;
+    const refs = (ids, nums) => ids && ids.length ? `<sup>${ids.map(id => `<a href="#src-${id}" title="${esc(SRC[id][0])}">${nums[id]}</a>`).join(",")}</sup>` : "";
+    const srcList = (ids) => `<div class="srcs"><h2>Sources</h2><ol>${ids.map(u => `<li id="src-${u}"><a href="${esc(SRC[u][1])}" ${ext_}>${esc(SRC[u][0])}</a></li>`).join("")}</ol></div>`;
 
-    function gameHead(g, p) {
+    function gameHero(g, p, gl) {
       const { nums } = numbering(g, p), perf = g.perf[p];
-      return `<p class="crumbs"><a href="${href()}">Games</a> / <a href="${href(g.id)}">${esc(g.short)}</a> / ${esc(pname(p))}</p>
+      return `<div class="hh"><div>
+        <p class="crumbs"><a href="${href()}">Games</a> / <a href="${href(g.id)}">${esc(g.short)}</a> / ${esc(pname(p))}</p>
         <h1>Best ${esc(g.name)} settings for ${esc(pname(p))}</h1>
-        <div class="perf"><div class="big" style="margin:0">${esc(perf[0])}</div><p>${esc(perf[1])}${refs(perf[2], nums)}</p></div>`;
+        <div class="perf"><div class="big">${esc(perf[0])}</div><p>${esc(perf[1])}${refs(perf[2], nums)}</p></div>
+        <div class="lbl">Your console</div><div class="seg" id="plats" aria-label="Console">${platLinks(g, p)}</div>
+        ${goalPicker(gl)}
+      </div>${gcover(g)}</div>`;
     }
 
-    function gameBody(g, p, gl) {
+    function reportUrl(g, p) {
+      const t = `Outdated setting: ${g.name} (${pname(p)})`;
+      const b = `Page: ${S.url}${href(g.id, p).replace(ext, "")}\n\nWhich setting is wrong or changed?\n\nWhat should it be now (and a link if you have one)?\n`;
+      return `${S.repo}/issues/new?title=${encodeURIComponent(t)}&body=${encodeURIComponent(b)}`;
+    }
+
+    function gameBody(g, p, gl, compare) {
       const { used, nums } = numbering(g, p);
       const rows = rowsFor(g, p);
       const cats = S.cats.map((c, ci) => {
         const rs = rows.filter(r => r.c === ci);
         if (!rs.length) return "";
-        return `<section class="cat"><h2>${esc(c)}</h2><table class="stack"><thead><tr><th>Setting</th><th>Set to</th><th>Default</th><th>Why</th></tr></thead><tbody>${rs.map(r => {
-          const v = val(r, gl), changed = r.d !== undefined && v !== r.d;
-          return `<tr><td data-l="Setting">${esc(r.n)}${r.p ? `<span class="path">${esc(r.p)}</span>` : ""}</td><td class="v" data-l="Set to"><span class="${changed ? "chg" : ""}">${esc(v)}</span>${isPick(r, gl) ? `<span class="tag">our pick</span>` : ""}${refs(r.s, nums)}</td><td data-l="Default">${r.d !== undefined ? esc(r.d) : ""}</td><td class="why" data-l="Why">${r.w ? esc(r.w) : ""}</td></tr>`;
-        }).join("")}</tbody></table></section>`;
+        const head = compare
+          ? `<tr><th>Setting</th>${S.goals.map(x => `<th class="${x.id === gl ? "on" : ""}">${esc(x.name)}</th>`).join("")}</tr>`
+          : `<tr><th>Setting</th><th>Set to</th><th>Default</th><th>Why</th></tr>`;
+        const body = rs.map(r => {
+          const name = `<td data-l="Setting">${esc(r.n)}${r.p ? `<span class="path">${esc(r.p)}</span>` : ""}</td>`;
+          if (compare) return `<tr>${name}${S.goals.map(x => `<td class="v" data-l="${esc(x.name)}"><span class="${changed(r, x.id) ? "chg" : ""}">${esc(val(r, x.id))}</span>${isPick(r, x.id) ? `<span class="tag">our pick</span>` : ""}</td>`).join("")}</tr>`;
+          return `<tr>${name}<td class="v" data-l="Set to"><span class="${changed(r, gl) ? "chg" : ""}">${esc(val(r, gl))}</span>${isPick(r, gl) ? `<span class="tag">our pick</span>` : ""}${refs(r.s, nums)}</td><td data-l="Default">${r.d !== undefined ? esc(r.d) : ""}</td><td class="why" data-l="Why">${r.w ? esc(r.w) : ""}</td></tr>`;
+        }).join("");
+        return `<section class="cat"><h2>${esc(c)}</h2><div class="tw"><table class="stack"><thead>${head}</thead><tbody>${body}</tbody></table></div></section>`;
       }).join("");
       const missing = S.cats.filter((c, ci) => !rows.some(r => r.c === ci));
       const others = g.on.filter(x => x !== p);
-      return `${g.note ? `<p class="gnote">${esc(g.note)}</p>` : ""}
-        <div class="tools"><button type="button" class="btn solid" id="copy">Copy these settings</button><span class="src" style="margin:0" id="ctx">${esc(pname(p))} · ${esc(goal(gl).name)} · checked ${esc(S.verified)} · values in <b style="color:var(--acc)">orange</b> differ from the default</span></div>
+      const nCats = S.cats.filter((c, ci) => rows.some(r => r.c === ci)).length;
+      return `<div class="summary">
+          <div><b>${rows.length}</b><span>settings for ${esc(pname(p))}</span></div>
+          <div><b>${nCats} of ${S.cats.length}</b><span>categories covered</span></div>
+          <div><b>${used.length}</b><span>linked sources</span></div>
+          <div><b>${esc(S.verified.replace(/, \d+$/, ""))}</b><span>last checked</span></div>
+        </div>
+        ${g.note ? `<p class="gnote">${esc(g.note)}${refs(g.noteSrc, nums)}</p>` : ""}
+        <div class="tools">
+          <button type="button" class="btn solid" id="copy">${icon("copy", 18)} Copy settings</button>
+          <button type="button" class="btn" id="compare" aria-pressed="${!!compare}">Compare all goals</button>
+          <a class="btn" href="${esc(reportUrl(g, p))}" ${ext_}>${icon("flag", 18)} Report outdated setting</a>
+        </div>
+        <p class="ctx" id="ctx">${esc(pname(p))} · ${compare ? "all four goals side by side" : esc(goal(gl).name)} · gold values differ from the game's default</p>
         ${cats}
-        ${missing.length ? `<p class="empty" style="margin-top:24px">Not verified yet for this game: ${missing.map(esc).join(", ")}.</p>` : ""}
-        ${others.length ? `<nav class="others" aria-label="Other consoles">${others.map(o => `<a href="${href(g.id, o)}">${esc(g.short)} on ${esc(pname(o))}</a>`).join("")}</nav>` : ""}
-        <div class="srcs"><h2>Sources</h2><ol>${used.map(u => `<li id="src-${u}"><a href="${esc(SRC[u][1])}" rel="noopener">${esc(SRC[u][0])}</a></li>`).join("")}</ol></div>`;
+        ${missing.length ? `<p class="empty">Not verified yet for this game: ${missing.map(esc).join(", ")}.</p>` : ""}
+        ${others.length ? `<nav class="others" aria-label="Other consoles">${others.map(o => `<a class="btn" href="${href(g.id, o)}">${esc(g.short)} on ${esc(pname(o))}</a>`).join("")}</nav>` : ""}
+        ${srcList(used)}`;
     }
 
     function overview(g) {
-      const ids = [...new Set(g.on.flatMap(p => g.perf[p][2]))];
+      const ids = [...new Set([...g.on.flatMap(p => g.perf[p][2]), ...(g.noteSrc || [])])];
       const nums = Object.fromEntries(ids.map((u, i) => [u, i + 1]));
       const missing = S.platforms.filter(p => !g.on.includes(p.id)).map(p => p.name);
       return {
-        head: `<p class="crumbs"><a href="${href()}">Games</a> / ${esc(g.short)}</p>
+        head: `<div class="hh"><div><p class="crumbs"><a href="${href()}">Games</a> / ${esc(g.short)}</p>
           <h1>${esc(g.name)}: best settings on every console</h1>
-          <p style="max-width:40em;font-size:17px;margin:0">How ${esc(g.short)} runs on each console, then the exact graphics, aiming, vehicle, camera and audio settings for yours.${missing.length ? ` Not available on ${esc(missing.join(", "))}.` : ""}</p>`,
-        body: `${g.note ? `<p class="gnote">${esc(g.note)}</p>` : ""}
+          <p class="lede">How ${esc(g.short)} runs on each console, then the exact settings for yours.${missing.length ? ` Not on ${esc(missing.join(", "))}.` : ""}</p>
+          <div class="lbl">Pick your console</div><div class="seg" id="plats" aria-label="Console">${platLinks(g, null)}</div></div>${gcover(g)}</div>`,
+        body: `${g.note ? `<p class="gnote">${esc(g.note)}${refs(g.noteSrc, nums)}</p>` : ""}
           <div class="cards">${g.on.map(p => {
             const perf = g.perf[p];
-            return `<article class="card"><h2>${esc(pname(p))}</h2><div class="big">${esc(perf[0])}</div><p>${esc(perf[1])}${refs(perf[2], nums)}</p><a class="cta" href="${href(g.id, p)}">${rowsFor(g, p).length} settings for ${esc(pname(p))}</a></article>`;
-          }).join("")}</div>
-          <div class="srcs"><h2>Sources</h2><ol>${ids.map(u => `<li id="src-${u}"><a href="${esc(SRC[u][1])}" rel="noopener">${esc(SRC[u][0])}</a></li>`).join("")}</ol></div>`
+            return `<article class="card"><h2>${esc(pname(p))}</h2><div class="big">${esc(perf[0])}</div><p>${esc(perf[1])}${refs(perf[2], nums)}</p><a class="cta" href="${href(g.id, p)}">${rowsFor(g, p).length} settings →</a></article>`;
+          }).join("")}</div>${ids.length ? srcList(ids) : ""}`
       };
+    }
+
+    function searchItems() {
+      const seen = new Map();
+      G.forEach(g => seen.set(g.name, { name: g.name, url: href(g.id), note: g.on.map(pname).join(" · ") }));
+      Object.values(T).forEach(l => l.list.forEach(([n]) => { if (!seen.has(n) && !G.some(g => g.name.toLowerCase() === n.toLowerCase())) seen.set(n, { name: n, url: "", note: "Guide coming soon" }); }));
+      return [...seen.values()];
     }
 
     function copyText(g, p, gl) {
       const rows = rowsFor(g, p);
-      return [`${g.name}: ${pname(p)}, ${goal(gl).name} (Dialed In, checked ${S.verified})`, ""]
+      return [`${g.name}: ${pname(p)}, ${goal(gl).name} (Dialed In by ${S.brand}, checked ${S.verified})`, ""]
         .concat(S.cats.flatMap((c, ci) => { const rs = rows.filter(r => r.c === ci); return rs.length ? [c.toUpperCase(), ...rs.map(r => `- ${r.n}: ${val(r, gl)}`), ""] : []; }))
-        .join("\n");
+        .concat([`${S.url}${href(g.id, p).replace(ext, "")}`]).join("\n");
     }
 
-    return { esc, pname, goal, game, rowsFor, href, goalHash, feature, grid, platButtons, platLinks, goalButtons, gameHead, gameBody, overview, copyText };
+    return { esc, ext_, pname, goal, game, rowsFor, href, goalHash, totalRows, icon, cover, gcover, feature, grid, platButtons, platLinks, goalButtons, goalPicker, gameHero, gameBody, overview, searchItems, copyText };
   }
 
   if (typeof module !== "undefined") { module.exports = make; return; }
 
   /* ---------- browser ---------- */
-  const PAGE = window.PAGE || { type: "home" };
+  let PAGE = { type: "home" };
+  try { PAGE = JSON.parse(document.body.dataset.page || "{}"); } catch (e) {}
   const R = make(window.SITE, window.GAMES, window.TOP, window.SOURCES, PAGE.ext);
   const $ = id => document.getElementById(id);
-  let st = { plat: "ps5", goal: "fps" };
+  let st = { plat: "ps5", goal: "fps", compare: false, ready: false };
   try { Object.assign(st, JSON.parse(localStorage.getItem("dialedin") || "{}")); } catch (e) {}
   if (PAGE.plat) st.plat = PAGE.plat;
   const fromHash = Object.entries(R.goalHash).find(([, h]) => h === location.hash.slice(1));
   if (fromHash) st.goal = fromHash[0];
   const save = () => { try { localStorage.setItem("dialedin", JSON.stringify(st)); } catch (e) {} };
 
-  // old links like #gta-6 from the first version
   if (PAGE.type === "home") {
     const old = { "gta-6": "gta-6", "mw4": "modern-warfare-4", "fortnite": "fortnite" }[location.hash.slice(1)];
     if (old) { location.replace(R.href(old)); return; }
@@ -138,23 +193,50 @@
       $("feature").innerHTML = R.feature(st.plat, st.goal);
       $("listh").textContent = `Top 20 on ${R.pname(st.plat)}`;
       $("listsrc").textContent = window.TOP[(st.plat === "ps5" || st.plat === "ps5pro") ? "ps" : st.plat].note;
-      $("grid").innerHTML = R.grid(st.plat, $("q").value);
+      $("ready").checked = st.ready;
+      $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready);
     }
     if (PAGE.type === "game") {
       const g = R.game(PAGE.game);
-      $("gbody").innerHTML = R.gameBody(g, PAGE.plat, st.goal);
+      $("gbody").innerHTML = R.gameBody(g, PAGE.plat, st.goal, st.compare);
       $("copy").onclick = () => navigator.clipboard.writeText(R.copyText(g, PAGE.plat, st.goal)).then(() => toast("Copied"), () => toast("Couldn't copy here"));
+      $("compare").onclick = () => { st.compare = !st.compare; save(); paint(); };
     }
   }
 
-  const plats = $("plats");
-  if (plats && PAGE.type === "home") plats.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.plat = b.dataset.p; save(); paint(); });
+  if (PAGE.type === "home") {
+    $("plats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.plat = b.dataset.p; save(); paint(); });
+    $("q").addEventListener("input", () => { $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready); });
+    $("ready").addEventListener("change", () => { st.ready = $("ready").checked; save(); $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready); });
+  }
   if ($("goals")) $("goals").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     st.goal = b.dataset.g; save(); paint();
     if (PAGE.type === "game") history.replaceState(null, "", "#" + R.goalHash[st.goal]);
   });
-  if ($("q")) $("q").addEventListener("input", () => { $("grid").innerHTML = R.grid(st.plat, $("q").value); });
+
+  /* quick search */
+  const dlg = $("search"), sq = $("sq"), res = $("res");
+  const items = R.searchItems();
+  function list() {
+    const q = sq.value.trim().toLowerCase();
+    const hits = items.filter(i => i.name.toLowerCase().includes(q)).sort((a, b) => (b.url ? 1 : 0) - (a.url ? 1 : 0));
+    res.innerHTML = hits.length ? hits.map(i => i.url
+      ? `<li><a href="${R.esc(i.url)}"><b>${R.esc(i.name)}</b><span>${R.esc(i.note)}</span></a></li>`
+      : `<li><a aria-disabled="true"><b>${R.esc(i.name)}</b><span>${R.esc(i.note)}</span></a></li>`).join("")
+      : `<li class="empty">No match yet. Tell ${R.esc(window.SITE.brand)} which game to add next.</li>`;
+  }
+  function openSearch() { if (!dlg) return; sq.value = ""; list(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); sq.focus(); }
+  if (dlg) {
+    document.querySelectorAll("[data-search]").forEach(b => b.addEventListener("click", openSearch));
+    sq.addEventListener("input", list);
+    $("sclose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && !/input|textarea/i.test(document.activeElement.tagName) && !dlg.open) { e.preventDefault(); openSearch(); }
+    });
+  }
+
   save();
   paint();
 })();
