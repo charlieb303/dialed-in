@@ -15,6 +15,7 @@ const out = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 const urlFor = slug => S.url + (slug || "");
 const isoDate = new Date(S.verified + " 12:00").toISOString().slice(0, 10);
 const brandName = `Dialed In by ${S.brand}`;
+const GOOGLE_VERIFY = "kNvkDKeialM50fvsV59ZfdJ_7HREt5mlOC0hmJ4PHE0"; // Google Search Console ownership (charlieb303)
 
 /* Security: the site runs only its own files. No outside scripts, fonts, frames or forms. */
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests";
@@ -39,7 +40,7 @@ function page({ slug, title, desc, pageData, main, crumbs, base }) {
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">${slug === "" ? `\n<meta name="google-site-verification" content="${GOOGLE_VERIFY}">` : ""}
 <meta name="author" content="${esc(S.brand)}">
 <meta name="theme-color" content="#4f2683">
 <link rel="canonical" href="${urlFor(slug)}">
