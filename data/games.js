@@ -12,6 +12,7 @@ window.SITE = {
   socials: [
     { id: "youtube", name: "YouTube", handle: "@charlieb3032", url: "https://www.youtube.com/@charlieb3032", blurb: "Settings breakdowns and gameplay" },
     { id: "twitch", name: "Twitch", handle: "charlieb303", url: "https://www.twitch.tv/charlieb303", blurb: "Live streams" },
+    { id: "discord", name: "Discord", handle: "Gorillaz", url: "https://discord.gg/cvGdZrW", blurb: "Ask about settings and squad up" },
     { id: "instagram", name: "Instagram", handle: "@rebeltradingcards303", url: "https://www.instagram.com/rebeltradingcards303", blurb: "Rebel Trading Cards" },
     { id: "ebay", name: "eBay", handle: "rebeltradingcards303", url: "https://www.ebay.com/usr/rebeltradingcards303", blurb: "Shop Rebel Trading Cards" }
   ],
