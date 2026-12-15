@@ -11,10 +11,19 @@ and shows when it was last checked.
 
 | File | What it does |
 |---|---|
-| `index.html` | The whole site: layout, design and behavior. |
 | `data/games.js` | All the content: games, settings, top-20 lists and sources. **This is the file you edit.** |
+| `build.js` | Writes every page from the data file. Run `node build.js` after editing the data. |
+| `app.js` | Shared page logic: used by the build and by the browser when you switch console or goal. |
+| `site.css` | The design. |
+| `index.html`, `gta-6.html`, `gta-6-ps5.html`… | Generated pages. Don't edit these by hand; rebuild instead. |
+| `sitemap.xml`, `robots.txt`, `404.html` | Generated for search engines and missing pages. |
 
-No build step and no server code. It's a plain static site.
+## Pages
+
+Every game gets an overview page (`/gta-6`) comparing how it runs on each console, plus one page
+per console (`/gta-6-ps5`, `/gta-6-xbox`…) with its own title and description, so search engines
+can list each one. The goal (Max FPS, Best visuals, Competitive aim, Cinematic) switches on the page,
+and links can point to one with `#max-fps`, `#best-visuals`, `#competitive-aim` or `#cinematic`.
 
 ## Status (December 14, 2026)
 
@@ -32,7 +41,14 @@ Copy one of the game blocks in `data/games.js` (for example, the `fortnite` one)
 - `rows`: one line per setting. `c` is the category number (0 = Graphics & display, 1 = Aiming,
   2 = Vehicles, 3 = Movement & controls, 4 = Camera, 5 = Audio, 6 = HUD, 7 = TV & console)
 
-After that, add the game's `id` next to its name in the `TOP` lists so its tile links to the guide.
+After that, add the game's `id` next to its name in the `TOP` lists so its tile links to the guide,
+then run `node build.js` and upload the changed files.
+
+## Search engines
+
+After publishing, add the site to [Google Search Console](https://search.google.com/search-console)
+and submit `sitemap.xml`. If the site moves to its own domain, change `url` at the top of
+`data/games.js` and rebuild, so every page's address and the sitemap match.
 
 ## Putting it online for free (GitHub Pages)
 

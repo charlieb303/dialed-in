@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://charlieb303.github.io/dialed-in/sitemap.xml
