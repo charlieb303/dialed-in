@@ -54,14 +54,13 @@
 
     function grid(p, q, onlyReady) {
       q = (q || "").trim().toLowerCase();
-      const items = T[listKey(p)].list.filter(x => x[0].toLowerCase().includes(q) && (!onlyReady || x[1]));
+      const items = T[listKey(p)].list.map((x, i) => [i + 1, ...x]).filter(x => x[1].toLowerCase().includes(q) && (!onlyReady || x[2]));
       if (!items.length) return `<p class="empty">No game in this list matches${q ? ` "${esc(q)}"` : ""}.</p>`;
-      return items.map(([name, id]) => {
-        const g = id && game(id);
-        return g && g.on.includes(p)
-          ? `<a class="tile ready" href="${href(g.id, p)}">${gcover(g)}<span class="meta"><span class="t">${esc(name)}</span><span class="st">Full guide · ${rowsFor(g, p).length} settings</span></span></a>`
-          : `<div class="tile soon">${cover(name, "#6b5a8a")}<span class="meta"><span class="t">${esc(name)}</span><span class="st">Guide coming soon</span></span></div>`;
-      }).join("");
+      return `<ol class="pop">${items.map(([n, name, id]) => {
+        const g = id && game(id), ready = g && g.on.includes(p);
+        const inner = `<span class="rk">${n}</span><span class="nm">${esc(name)}</span><span class="${ready ? "ok" : "soon"}">${ready ? `${rowsFor(g, p).length} settings →` : "Coming soon"}</span>`;
+        return `<li>${ready ? `<a href="${href(g.id, p)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+      }).join("")}</ol>`;
     }
 
     const platButtons = cur => S.platforms.map(p => `<button type="button" id="p-${p.id}" data-p="${p.id}" aria-pressed="${p.id === cur}">${esc(p.name)}</button>`).join("");
@@ -76,14 +75,12 @@
     const refs = (ids, nums) => ids && ids.length ? `<sup>${ids.map(id => `<a href="#src-${id}" title="${esc(SRC[id][0])}">${nums[id]}</a>`).join(",")}</sup>` : "";
     const srcList = (ids) => `<div class="srcs" id="srcs"><h2>Sources</h2><ol>${ids.map(u => `<li id="src-${u}"><a href="${esc(SRC[u][1])}" ${ext_}>${esc(SRC[u][0])}</a></li>`).join("")}</ol></div>`;
 
-    function gameHero(g, p, gl) {
+    function gameHero(g, p) {
       const { nums } = numbering(g, p), perf = g.perf[p];
       return `<div class="hh"><div>
-        <p class="crumbs"><a href="${href()}">Games</a> / <a href="${href(g.id)}">${esc(g.short)}</a> / ${esc(pname(p))}</p>
+        <p class="crumbs"><a href="${href()}">Home</a> / <a href="${href("games")}">Guides</a> / <a href="${href(g.id)}">${esc(g.short)}</a> / ${esc(pname(p))}</p>
         <h1>Best ${esc(g.name)} settings for ${esc(pname(p))}</h1>
         <div class="perf"><div class="big">${esc(perf[0])}</div><p>${esc(perf[1])}${refs(perf[2], nums)}</p></div>
-        <div class="lbl">Your console</div><div class="seg" id="plats" aria-label="Console">${platLinks(g, p)}</div>
-        ${goalPicker(gl)}
       </div>${gcover(g)}</div>`;
     }
 
@@ -113,20 +110,24 @@
       const others = g.on.filter(x => x !== p);
       const nCats = S.cats.filter((c, ci) => rows.some(r => r.c === ci)).length;
       const jumps = S.cats.map((c, ci) => rows.some(r => r.c === ci) ? `<a href="#c-${ci}">${esc(c.replace(" & display", "").replace("Movement & controls", "Controls").replace("TV & console", "TV"))}</a>` : "").join("");
-      return `<div class="gbar" id="gbar"><div class="seg seg-s" id="goals2" role="group" aria-label="Goal">${goalButtons(gl, "g2")}</div><nav class="jump" aria-label="Jump to section">${jumps}<a href="#srcs">Sources</a></nav></div>
-        <div class="summary">
-          <div><b>${rows.length}</b><span>settings for ${esc(pname(p))}</span></div>
-          <div><b>${nCats} of ${S.cats.length}</b><span>categories covered</span></div>
-          <div><b>${used.length}</b><span>linked sources</span></div>
-          <div><b>${esc(S.verified.replace(/, \d+$/, ""))}</b><span>last checked</span></div>
+      const sel = (id, label, opts) => `<label class="gsel"><span class="sl">${label}</span><select id="${id}">${opts}</select></label>`;
+      return `<div class="gbar" id="gbar">
+          <div class="ctl">
+            <div class="grp"><span class="gl">Console</span><div class="seg seg-s" aria-label="Console">${platLinks(g, p)}</div>
+              ${sel("platsel", "Console", g.on.map(x => `<option value="${href(g.id, x)}"${x === p ? " selected" : ""}>${esc(pname(x))}</option>`).join(""))}</div>
+            <div class="grp"><span class="gl">Goal</span><div class="seg seg-s" id="goals2" role="group" aria-label="Goal">${goalButtons(gl, "g2")}</div>
+              ${sel("goalsel", "Goal", S.goals.map(x => `<option value="${x.id}"${x.id === gl ? " selected" : ""}>${esc(x.name)}</option>`).join(""))}</div>
+          </div>
+          <nav class="jump" aria-label="Jump to section">${jumps}<a href="#srcs">Sources</a></nav>
         </div>
+        <p class="info"><b>${rows.length} settings</b> · ${nCats} of ${S.cats.length} categories · ${used.length} sources · checked ${esc(S.verified)} · <span class="chg">gold</span> = change from default</p>
         ${g.note ? `<p class="gnote">${esc(g.note)}${refs(g.noteSrc, nums)}</p>` : ""}
         <div class="tools">
           <button type="button" class="btn solid" id="copy">${icon("copy", 18)} Copy settings</button>
           <button type="button" class="btn" id="compare" aria-pressed="${!!compare}">Compare all goals</button>
           <a class="btn" href="${esc(reportUrl(g, p))}" ${ext_}>${icon("flag", 18)} Report outdated setting</a>
         </div>
-        <p class="ctx" id="ctx">${esc(pname(p))} · ${compare ? "all four goals side by side" : esc(goal(gl).name)} · gold values differ from the game's default</p>
+        ${compare ? `<p class="ctx" id="ctx">All four goals side by side</p>` : ""}
         ${cats}
         ${missing.length ? `<p class="empty">Not verified yet for this game: ${missing.map(esc).join(", ")}.</p>` : ""}
         ${others.length ? `<nav class="others" aria-label="Other consoles">${others.map(o => `<a class="btn" href="${href(g.id, o)}">${esc(g.short)} on ${esc(pname(o))}</a>`).join("")}</nav>` : ""}
@@ -212,10 +213,11 @@
     if (PAGE.type === "home") {
       $("plats").innerHTML = R.platButtons(st.plat);
       $("feature").innerHTML = R.feature(st.plat, st.goal);
-      $("listh").textContent = `Top 20 on ${R.pname(st.plat)}`;
+      $("homeh").textContent = `Guides for ${R.pname(st.plat)}`;
+      $("homeguides").innerHTML = R.allGuides(st.plat);
+      $("listh").textContent = `Popular on ${R.pname(st.plat)} right now`;
       $("listsrc").textContent = window.TOP[(st.plat === "ps5" || st.plat === "ps5pro") ? "ps" : st.plat].note;
-      $("ready").checked = st.ready;
-      $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready);
+      $("grid").innerHTML = R.grid(st.plat, "", false);
     }
     if (PAGE.type === "game") {
       const g = R.game(PAGE.game);
@@ -227,14 +229,29 @@
 
   if (PAGE.type === "home") {
     $("plats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.plat = b.dataset.p; save(); paint(); });
-    $("q").addEventListener("input", () => { $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready); });
-    $("ready").addEventListener("change", () => { st.ready = $("ready").checked; save(); $("grid").innerHTML = R.grid(st.plat, $("q").value, st.ready); });
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-g]"); if (!b) return;
     st.goal = b.dataset.g; save();
     const y = window.scrollY; paint(); window.scrollTo(0, y);
     if (PAGE.type === "game") history.replaceState(null, "", "#" + R.goalHash[st.goal]);
+  });
+  document.addEventListener("change", e => {
+    if (e.target.id === "platsel") { location.href = e.target.value; return; }
+    if (e.target.id !== "goalsel") return;
+    st.goal = e.target.value; save();
+    const y = window.scrollY; paint(); window.scrollTo(0, y);
+    history.replaceState(null, "", "#" + R.goalHash[st.goal]);
+  });
+  const menu = document.querySelector(".mnav");
+  if (menu) {
+    document.addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("click", e => { if (e.target.closest(".mpanel a")) menu.open = false; });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (menu && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+    const d = $("search"); if (d && d.open) d.close();
   });
   if (PAGE.type === "games") $("gfilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.gfilter = b.dataset.f; save(); paint(); });
 

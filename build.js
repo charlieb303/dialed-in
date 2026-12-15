@@ -63,15 +63,16 @@ function page({ slug, title, desc, pageData, main, crumbs, base }) {
       <span><b>Dialed In</b><small>by ${esc(S.brand)}</small></span>
     </a>
     <nav aria-label="Main">
-      <a class="hide-s" href="${a}${R.href("games")}">All guides</a>
-      <a class="hide-s" href="${a}${R.href()}#games">Top 20</a>
+      <a class="hide-s" href="${a}${R.href("games")}">Guides</a>
+      <a class="hide-s" href="${a}${R.href()}#popular">Popular</a>
       <a class="hide-s" href="${a}${R.href()}#creator">Follow</a>
       <button type="button" class="iconbtn" data-search aria-label="Search games">${R.icon("search", 20)} <span class="hide-s">Search</span> <kbd class="hide-s">/</kbd></button>
       <span class="soc">${socialLinks("iconbtn")}</span>
       <details class="mnav"><summary class="iconbtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></summary>
         <div class="mpanel">
+          <a href="${a}${R.href()}">Home</a>
           <a href="${a}${R.href("games")}">All guides</a>
-          <a href="${a}${R.href()}#games">Top 20 by console</a>
+          <a href="${a}${R.href()}#popular">Popular by console</a>
           <a href="${a}${R.href()}#how">How we verify</a>
           <b>Follow ${esc(S.brand)}</b>
           ${S.socials.map(s => `<a href="${esc(s.url)}" rel="me noopener noreferrer">${R.icon(s.id, 18)} ${esc(s.name)}</a>`).join("")}
@@ -86,7 +87,7 @@ ${main}
 <footer><div class="wrap fg">
   <div><b>${esc(brandName)}</b><p>The best settings for the games everyone's playing, by goal, for PS5, PS5 Pro, Xbox Series X|S and Switch 2. Every value is sourced and dated. Last checked ${esc(S.verified)}.</p><p>Not affiliated with any game publisher, console maker or sports team. Game names belong to their owners.</p></div>
   <div><b>Follow</b><ul>${S.socials.map(s => `<li><a href="${esc(s.url)}" rel="me noopener noreferrer">${esc(s.name)} · ${esc(s.handle)}</a></li>`).join("")}</ul></div>
-  <div><b>Site</b><ul><li><a href="${a}${R.href("games")}">All guides</a></li><li><a href="${a}${R.href()}#games">Top 20 by console</a></li><li><a href="${a}${R.href()}#how">How we verify</a></li><li><a href="${esc(S.repo)}/issues/new" rel="noopener noreferrer">Report a problem</a></li><li><a href="${a}sitemap.xml">Sitemap</a></li></ul></div>
+  <div><b>Site</b><ul><li><a href="${a}${R.href("games")}">All guides</a></li><li><a href="${a}${R.href()}#popular">Popular by console</a></li><li><a href="${a}${R.href()}#how">How we verify</a></li><li><a href="${esc(S.repo)}/issues/new" rel="noopener noreferrer">Report a problem</a></li><li><a href="${a}sitemap.xml">Sitemap</a></li></ul></div>
 </div></footer>
 <dialog id="search" aria-label="Search games">
   <div class="sbox"><label class="sr" for="sq">Search games</label><input id="sq" type="search" placeholder="Search games" autocomplete="off"><button type="button" class="btn" id="sclose">Close</button></div>
@@ -109,23 +110,22 @@ const files = [], sitemap = [];
   <div>
     <h1>The best settings for the games everyone's playing</h1>
     <p class="lede">Pick your console and what you care about. Get the exact graphics, aiming, vehicle, camera and audio settings, every one sourced and dated.</p>
+    <button type="button" class="hsearch" data-search>${R.icon("search", 22)}<span>Search ${G.length} guides and popular games</span><kbd>/</kbd></button>
     <div class="lbl">Your console</div>
     <div class="seg" id="plats" role="group" aria-label="Console">${R.platButtons(p)}</div>
-    ${R.goalPicker(gl)}
     <div class="stats"><div><b>${G.length}</b>full guides</div><div><b>${R.totalRows()}</b>settings</div><div><b>4</b>consoles</div><div><b>${esc(S.verified.replace(/, \d+$/, ""))}</b>last checked</div></div>
   </div>
   <div class="panel" id="feature">${R.feature(p, gl)}</div>
 </div></section>
-<section class="band allg"><div class="wrap">
-  <div class="sh"><h2>Every full guide</h2><a class="btn" href="${R.href("games")}">All guides with console filters →</a></div>
-  <p class="src">${G.length} games, every console they're on. Pick one to see how it runs on each console.</p>
-  <div class="grid">${R.allGuides(null)}</div>
+<section class="band" id="guides"><div class="wrap">
+  <div class="sh"><h2 id="homeh">Guides for ${esc(R.pname(p))}</h2><a class="btn" href="${R.href("games")}">All guides →</a></div>
+  <p class="src">Pick a game for its full settings guide. Change your console above.</p>
+  <div class="grid" id="homeguides">${R.allGuides(p)}</div>
 </div></section>
-<section class="band" id="games"><div class="wrap">
-  <div class="sh"><h2 id="listh">Top 20 on ${esc(R.pname(p))}</h2>
-    <div class="filters"><label class="chk"><input type="checkbox" id="ready"> Full guides only</label><label class="sr" for="q">Filter this list</label><input id="q" class="chk" type="search" placeholder="Filter this list"></div></div>
+<section class="band popb" id="popular"><div class="wrap">
+  <div class="sh"><h2 id="listh">Popular on ${esc(R.pname(p))} right now</h2></div>
   <p class="src" id="listsrc">${esc(T.ps.note)}</p>
-  <div class="grid" id="grid">${R.grid(p, "", false)}</div>
+  <div id="grid">${R.grid(p, "", false)}</div>
 </div></section>
 <section class="band creator" id="creator"><div class="wrap">
   <h2>Made by ${esc(S.brand)}</h2>
@@ -197,7 +197,7 @@ for (const g of G) {
       desc: `${n} recommended ${g.name} settings for ${R.pname(p)}: graphics, aiming, vehicles, camera and audio, for max FPS, best visuals, competitive aim or cinematic play. Sourced and checked ${S.verified}.`,
       pageData: { type: "game", game: g.id, plat: p },
       crumbs: [["Games", ""], [g.short, g.id], [R.pname(p), slug]],
-      main: `<section class="hero gh"><div class="wrap" id="ghead">${R.gameHero(g, p, "fps")}</div></section><div class="band"><div class="wrap" id="gbody">${R.gameBody(g, p, "fps", false)}</div></div>`
+      main: `<section class="hero gh"><div class="wrap" id="ghead">${R.gameHero(g, p)}</div></section><div class="band"><div class="wrap" id="gbody">${R.gameBody(g, p, "fps", false)}</div></div>`
     }));
     files.push(slug + ".html"); sitemap.push(slug);
   }
