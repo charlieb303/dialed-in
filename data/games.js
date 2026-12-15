@@ -6,11 +6,12 @@
 
 window.SITE = {
   verified: "December 14, 2026",
+  url: "https://charlieb303.github.io/dialed-in/",
   platforms: [
-    { id: "ps5", name: "PS5" },
-    { id: "ps5pro", name: "PS5 Pro" },
-    { id: "xbox", name: "Xbox Series X|S" },
-    { id: "switch2", name: "Switch 2" }
+    { id: "ps5", name: "PS5", slug: "ps5" },
+    { id: "ps5pro", name: "PS5 Pro", slug: "ps5-pro" },
+    { id: "xbox", name: "Xbox Series X|S", slug: "xbox" },
+    { id: "switch2", name: "Switch 2", slug: "switch-2" }
   ],
   goals: [
     { id: "fps", name: "Max FPS", blurb: "Smoothest frame rate, lowest input lag" },
@@ -26,7 +27,7 @@ window.TOP = {
   ps: {
     note: "From PlayStation Store's November 2026 download charts (US/Canada paid PS5 chart plus the free-to-play chart).",
     list: [
-      ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Call of Duty: Modern Warfare 4", "mw4"],
+      ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Call of Duty: Modern Warfare 4", "modern-warfare-4"],
       ["Call of Duty: Warzone"], ["Roblox"], ["EA Sports FC 27"], ["NBA 2K27"], ["Madden NFL 27"],
       ["Rocket League"], ["Minecraft"], ["Rainbow Six Siege"], ["Marvel Rivals"], ["Apex Legends"],
       ["BeamNG.drive"], ["007 First Light"], ["Grand Theft Auto V"], ["College Football 27"],
@@ -37,7 +38,7 @@ window.TOP = {
     note: "From the Microsoft Store's most-played Xbox games list, checked December 14, 2026.",
     list: [
       ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Roblox"], ["Minecraft"],
-      ["Call of Duty: Modern Warfare 4", "mw4"], ["Rocket League"], ["Rainbow Six Siege"], ["Grand Theft Auto V"],
+      ["Call of Duty: Modern Warfare 4", "modern-warfare-4"], ["Rocket League"], ["Rainbow Six Siege"], ["Grand Theft Auto V"],
       ["NBA 2K27"], ["Madden NFL 27"], ["College Football 27"], ["Marvel Rivals"], ["Apex Legends"],
       ["Overwatch"], ["Schedule I"], ["Red Dead Redemption 2"], ["EA Sports FC 27"], ["Forza Horizon 6"],
       ["Battlefield 6"], ["ARC Raiders"]
@@ -49,7 +50,7 @@ window.TOP = {
       ["The Legend of Zelda: Ocarina of Time"], ["Monster Hunter Wilds"], ["Rayman Legends Retold"],
       ["Nintendo Switch Sports Resort"], ["Xenoblade Chronicles 3"], ["Pokémon Pokopia"],
       ["Dragon Quest Monsters: The Withered World"], ["Mario Kart World"], ["Hela: Of Mice & Magic"],
-      ["Professor Layton and the New World of Steam"], ["Call of Duty: Modern Warfare 4", "mw4"],
+      ["Professor Layton and the New World of Steam"], ["Call of Duty: Modern Warfare 4", "modern-warfare-4"],
       ["Zelda: Breath of the Wild"], ["Fire Emblem: Fortune's Weave"], ["Minecraft"],
       ["Kirby and the Forgotten Land"], ["The Ascent"], ["Hogwarts Legacy"], ["Fortnite", "fortnite"],
       ["Minecraft Dungeons 2"], ["Final Fantasy Resonance"]
@@ -79,8 +80,8 @@ window.SOURCES = {
   vgFn: ["VideoGamer: Best graphics settings for Fortnite on PS5", "https://www.videogamer.com/guides/fortnite-best-graphics-settings-ps5/"]
 };
 
-const PS = ["ps5", "ps5pro"];
-const HOME = ["ps5", "ps5pro", "xbox"];
+var PS = ["ps5", "ps5pro"];
+var HOME = ["ps5", "ps5pro", "xbox"];
 
 window.GAMES = [
   {
@@ -144,7 +145,7 @@ window.GAMES = [
   },
 
   {
-    id: "mw4",
+    id: "modern-warfare-4",
     name: "Call of Duty: Modern Warfare 4",
     short: "MW4",
     color: "#3dff8b",
