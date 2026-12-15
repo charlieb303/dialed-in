@@ -22,6 +22,17 @@ const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; font-src '
 
 const socialLinks = cls => S.socials.map(s => `<a class="${cls || ""}" href="${esc(s.url)}" rel="me noopener noreferrer" aria-label="${esc(s.name)}: ${esc(s.handle)}" title="${esc(s.name)}">${R.icon(s.id)}</a>`).join("");
 
+const SHORT = { ps5: "PS5", ps5pro: "PS5 Pro", xbox: "Xbox", switch2: "Switch 2" };
+function consoleSelect(pd) {
+  const g = pd.game ? G.find(x => x.id === pd.game) : null;
+  const opts = (pd.type === "game" || pd.type === "overview" ? [] : [["", "All consoles"]]).concat(S.platforms.map(p => [p.id, SHORT[p.id]]));
+  const head = pd.type === "overview" ? `<option value="" selected disabled>Console</option>` : "";
+  return `<label class="hcon"><span class="sr">Your console</span><select id="hconsole" aria-label="Your console">${head}${opts.map(([id, n]) => {
+    const off = g && id && !g.on.includes(id);
+    return `<option value="${id}"${pd.plat === id ? " selected" : ""}${off ? " disabled" : ""}>${esc(n)}${off ? " (not on this game)" : ""}</option>`;
+  }).join("")}</select></label>`;
+}
+
 function page({ slug, title, desc, pageData, main, crumbs, base }) {
   const a = base || "";
   const ld = [{
@@ -62,6 +73,7 @@ function page({ slug, title, desc, pageData, main, crumbs, base }) {
       <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#4f2683" stroke="#ffc62f" stroke-width="3"/><circle cx="17" cy="17" r="4" fill="#fff"/><path d="M17 17 L26 8" stroke="#ffc62f" stroke-width="4" stroke-linecap="round"/></svg>
       <span><b>Dialed In</b><small>by ${esc(S.brand)}</small></span>
     </a>
+    ${pageData.type === "404" ? "" : consoleSelect(pageData)}
     <nav aria-label="Main">
       <a class="hide-s" href="${a}${R.href("games")}">Guides</a>
       <a class="hide-s" href="${a}${R.href()}#popular">Popular</a>
@@ -112,24 +124,26 @@ const files = [], sitemap = [];
     <p class="lede">Pick your console and what you care about. Get the exact graphics, aiming, vehicle, camera and audio settings, every one sourced and dated.</p>
     <button type="button" class="hsearch" data-search>${R.icon("search", 22)}<span>Search ${G.length} guides and popular games</span><kbd>/</kbd></button>
     <div class="lbl">Your console</div>
-    <div class="seg" id="plats" role="group" aria-label="Console">${R.platButtons(p)}</div>
+    <div class="seg" id="plats" role="group" aria-label="Console">${R.platButtons(null)}</div>
+    <p class="goalnote" id="plathint">Pick one to tailor the guides below.</p>
     <div class="stats"><div><b>${G.length}</b>full guides</div><div><b>${R.totalRows()}</b>settings</div><div><b>4</b>consoles</div><div><b>${esc(S.verified.replace(/, \d+$/, ""))}</b>last checked</div></div>
   </div>
   <div class="panel" id="feature">${R.feature(p, gl)}</div>
 </div></section>
 <section class="band" id="guides"><div class="wrap">
-  <div class="sh"><h2 id="homeh">Guides for ${esc(R.pname(p))}</h2><a class="btn" href="${R.href("games")}">All guides →</a></div>
-  <p class="src">Pick a game for its full settings guide. Change your console above.</p>
-  <div class="grid" id="homeguides">${R.allGuides(p)}</div>
+  <div class="sh"><h2 id="homeh">All guides</h2><a class="btn" href="${R.href("games")}">Guides page →</a></div>
+  <p class="src">Pick a game for its full settings guide.</p>
+  <div class="grid" id="homeguides">${R.allGuides(null)}</div>
 </div></section>
 <section class="band popb" id="popular"><div class="wrap">
   <div class="sh"><h2 id="listh">Popular on ${esc(R.pname(p))} right now</h2></div>
+  <div class="seg poptabs" id="poptabs" role="group" aria-label="Popular on which console">${R.popTabs(p)}</div>
   <p class="src" id="listsrc">${esc(T.ps.note)}</p>
   <div id="grid">${R.grid(p, "", false)}</div>
 </div></section>
 <section class="band creator" id="creator"><div class="wrap">
   <h2>Made by ${esc(S.brand)}</h2>
-  <p>Dialed In is built and checked by ${esc(S.brand)}. Watch the breakdowns, catch the streams, and shop Rebel Trading Cards.</p>
+  <p>Dialed In is built and checked by ${esc(S.brand)}. Watch the breakdowns, catch the streams, ask about settings in the Discord, and shop Rebel Trading Cards.</p>
   <div class="links">${S.socials.map(s => `<a href="${esc(s.url)}" rel="me noopener noreferrer"><span class="ic">${R.icon(s.id, 24)}</span><span><b>${esc(s.name)}</b><span>${esc(s.blurb)} · ${esc(s.handle)}</span></span></a>`).join("")}</div>
 </div></section>
 <section class="band how" id="how"><div class="wrap">

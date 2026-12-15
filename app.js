@@ -25,6 +25,7 @@
       twitch: '<path d="M4 5h16v10l-4 4h-4l-3 3v-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 9v4M15 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
       instagram: '<rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="7.2" r="1.2" fill="currentColor"/>',
       ebay: '<path d="M3 11l8-8h9v9l-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/>',
+      discord: '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 9h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
       search: '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
       flag: '<path d="M6 21V4M6 4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
       copy: '<rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/>'
@@ -63,6 +64,7 @@
       }).join("")}</ol>`;
     }
 
+    const popTabs = cur => S.platforms.map(p => `<button type="button" data-pop="${p.id}" aria-pressed="${p.id === cur}">${esc(p.name)}</button>`).join("");
     const platButtons = cur => S.platforms.map(p => `<button type="button" id="p-${p.id}" data-p="${p.id}" aria-pressed="${p.id === cur}">${esc(p.name)}</button>`).join("");
     const platLinks = (g, cur) => g.on.map(pid => `<a href="${href(g.id, pid)}" id="p-${pid}" ${pid === cur ? 'aria-current="page"' : ""}>${esc(pname(pid))}</a>`).join("");
     const goalButtons = (cur, pre) => S.goals.map(x => `<button type="button" id="${pre || "g"}-${x.id}" data-g="${x.id}" aria-pressed="${x.id === cur}">${esc(x.name)}</button>`).join("");
@@ -113,8 +115,6 @@
       const sel = (id, label, opts) => `<label class="gsel"><span class="sl">${label}</span><select id="${id}">${opts}</select></label>`;
       return `<div class="gbar" id="gbar">
           <div class="ctl">
-            <div class="grp"><span class="gl">Console</span><div class="seg seg-s" aria-label="Console">${platLinks(g, p)}</div>
-              ${sel("platsel", "Console", g.on.map(x => `<option value="${href(g.id, x)}"${x === p ? " selected" : ""}>${esc(pname(x))}</option>`).join(""))}</div>
             <div class="grp"><span class="gl">Goal</span><div class="seg seg-s" id="goals2" role="group" aria-label="Goal">${goalButtons(gl, "g2")}</div>
               ${sel("goalsel", "Goal", S.goals.map(x => `<option value="${x.id}"${x.id === gl ? " selected" : ""}>${esc(x.name)}</option>`).join(""))}</div>
           </div>
@@ -131,8 +131,15 @@
         ${cats}
         ${missing.length ? `<p class="empty">Not verified yet for this game: ${missing.map(esc).join(", ")}.</p>` : ""}
         ${others.length ? `<nav class="others" aria-label="Other consoles">${others.map(o => `<a class="btn" href="${href(g.id, o)}">${esc(g.short)} on ${esc(pname(o))}</a>`).join("")}</nav>` : ""}
+        ${discordAsk(g)}
         ${moreGuides(g, p)}
         ${srcList(used)}`;
+    }
+
+    function discordAsk(g) {
+      const d = (S.socials || []).find(x => x.id === "discord");
+      if (!d) return "";
+      return `<aside class="ask"><span class="ic">${icon("discord", 26)}</span><div><b>Questions about these ${esc(g.short)} settings?</b><span>Ask in the ${esc(S.brand)} Discord: settings help, patch changes and people to squad up with.</span></div><a class="cta" href="${esc(d.url)}" rel="me noopener noreferrer">Join the Discord</a></aside>`;
     }
 
     /* tile for a finished guide; p = console page to link to, or none for the overview page */
@@ -178,7 +185,7 @@
         .concat([`${S.url}${href(g.id, p).replace(ext, "")}`]).join("\n");
     }
 
-    return { allGuides, guideTile, moreGuides, esc, ext_, pname, goal, game, rowsFor, href, goalHash, totalRows, icon, cover, gcover, feature, grid, platButtons, platLinks, goalButtons, goalPicker, gameHero, gameBody, overview, searchItems, copyText };
+    return { popTabs, allGuides, guideTile, moreGuides, esc, ext_, pname, goal, game, rowsFor, href, goalHash, totalRows, icon, cover, gcover, feature, grid, platButtons, platLinks, goalButtons, goalPicker, gameHero, gameBody, overview, searchItems, copyText };
   }
 
   if (typeof module !== "undefined") { module.exports = make; return; }
@@ -188,7 +195,7 @@
   try { PAGE = JSON.parse(document.body.dataset.page || "{}"); } catch (e) {}
   const R = make(window.SITE, window.GAMES, window.TOP, window.SOURCES, PAGE.ext);
   const $ = id => document.getElementById(id);
-  let st = { plat: "ps5", goal: "fps", compare: false, ready: false };
+  let st = { plat: null, goal: "fps", compare: false, pop: "ps5" };
   try { Object.assign(st, JSON.parse(localStorage.getItem("dialedin") || "{}")); } catch (e) {}
   if (PAGE.plat) st.plat = PAGE.plat;
   const fromHash = Object.entries(R.goalHash).find(([, h]) => h === location.hash.slice(1));
@@ -210,14 +217,19 @@
       $("allgrid").innerHTML = R.allGuides(f || null);
       $("gcount").textContent = `${$("allgrid").children.length} full guides${f ? " on " + R.pname(f) : ""}`;
     }
+    const hc = $("hconsole");
+    if (hc && PAGE.type !== "game" && PAGE.type !== "overview") hc.value = (PAGE.type === "games" ? (st.gfilter || "") : (st.plat || ""));
     if (PAGE.type === "home") {
+      const pp = st.plat || "ps5", pop = st.plat || st.pop || "ps5";
       $("plats").innerHTML = R.platButtons(st.plat);
-      $("feature").innerHTML = R.feature(st.plat, st.goal);
-      $("homeh").textContent = `Guides for ${R.pname(st.plat)}`;
+      $("plathint").textContent = st.plat ? `Showing guides for ${R.pname(st.plat)}.` : "Pick one to tailor the guides below.";
+      $("feature").innerHTML = R.feature(pp, st.goal);
+      $("homeh").textContent = st.plat ? `Guides for ${R.pname(st.plat)}` : "All guides";
       $("homeguides").innerHTML = R.allGuides(st.plat);
-      $("listh").textContent = `Popular on ${R.pname(st.plat)} right now`;
-      $("listsrc").textContent = window.TOP[(st.plat === "ps5" || st.plat === "ps5pro") ? "ps" : st.plat].note;
-      $("grid").innerHTML = R.grid(st.plat, "", false);
+      $("listh").textContent = `Popular on ${R.pname(pop)} right now`;
+      $("poptabs").innerHTML = R.popTabs(pop);
+      $("listsrc").textContent = window.TOP[(pop === "ps5" || pop === "ps5pro") ? "ps" : pop].note;
+      $("grid").innerHTML = R.grid(pop, "", false);
     }
     if (PAGE.type === "game") {
       const g = R.game(PAGE.game);
@@ -228,7 +240,8 @@
   }
 
   if (PAGE.type === "home") {
-    $("plats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.plat = b.dataset.p; save(); paint(); });
+    $("plats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.plat = b.dataset.p; st.pop = b.dataset.p; save(); paint(); });
+    $("poptabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.pop = b.dataset.pop; if (st.plat) st.plat = b.dataset.pop; save(); paint(); });
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-g]"); if (!b) return;
@@ -237,7 +250,13 @@
     if (PAGE.type === "game") history.replaceState(null, "", "#" + R.goalHash[st.goal]);
   });
   document.addEventListener("change", e => {
-    if (e.target.id === "platsel") { location.href = e.target.value; return; }
+    if (e.target.id === "hconsole") {
+      const v = e.target.value || null;
+      if (PAGE.type === "game" || PAGE.type === "overview") { if (v) { st.plat = v; save(); const gh = Object.values(R.goalHash).includes(location.hash.slice(1)) ? location.hash : ""; location.href = R.href(PAGE.game, v) + (PAGE.type === "game" ? gh : ""); } return; }
+      st.plat = v; if (v) st.pop = v;
+      if (PAGE.type === "games") st.gfilter = v || "";
+      save(); paint(); return;
+    }
     if (e.target.id !== "goalsel") return;
     st.goal = e.target.value; save();
     const y = window.scrollY; paint(); window.scrollTo(0, y);
@@ -253,7 +272,7 @@
     if (menu && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
     const d = $("search"); if (d && d.open) d.close();
   });
-  if (PAGE.type === "games") $("gfilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.gfilter = b.dataset.f; save(); paint(); });
+  if (PAGE.type === "games") $("gfilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.gfilter = b.dataset.f; if (b.dataset.f) st.plat = b.dataset.f; save(); paint(); });
 
   /* quick search */
   const dlg = $("search"), sq = $("sq"), res = $("res");

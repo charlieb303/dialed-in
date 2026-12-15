@@ -265,3 +265,53 @@ footer ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
   .gsel .sl{display:none}
 }
 @media(max-width:700px){.hsearch kbd{display:none}.hsearch{font-size:16px}}
+
+/* discord callout */
+.ask{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding:18px 20px;border-radius:20px;background:var(--purple);color:#fff}
+.ask .ic{width:52px;height:52px;border-radius:14px;background:var(--gold);color:#1a0d2e;display:grid;place-items:center;flex:none}
+.ask div{flex:1 1 260px}
+.ask b{display:block;font:700 20px "Chakra Petch",sans-serif}
+.ask span{color:#e6dcf7;font-size:15px}
+@media(max-width:1100px){.soc{display:none}.mnav{display:block}}
+/* selected state always wins (iPhone keeps :hover after a tap) */
+.seg [aria-pressed=true],.seg [aria-pressed=true]:hover,.seg [aria-current=page],.seg [aria-current=page]:hover,.seg-s [aria-pressed=true]:hover,.seg-s [aria-current=page]:hover{background:var(--gold);color:#1a0d2e}
+@media (hover:none){
+  .seg button:not([aria-pressed=true]):hover,.seg a:not([aria-current=page]):hover{background:transparent}
+  .bar nav a:hover,.iconbtn:hover,.mpanel a:hover,.jump a:hover{background:transparent}
+  a.tile:hover{transform:none;border-color:var(--line)}
+}
+.links{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+.poptabs{background:var(--card2);margin:6px 0 14px}
+.poptabs button{color:var(--ink)}
+.poptabs button:not([aria-pressed=true]):hover{background:var(--bg)}
+@media(max-width:600px){.poptabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.poptabs button{justify-content:center}}
+.links a>span:last-child{min-width:0}
+.links span span{overflow-wrap:anywhere}
+@media(max-width:1099px){
+  .links{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .links a{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:14px 6px;min-height:0}
+  .links a>span:last-child>span{display:none}
+  .links b{font-size:16px}
+}
+@media(max-width:480px){
+  .links{gap:6px}
+  .links a{padding:12px 2px;border-radius:14px}
+  .links .ic{width:42px;height:42px}
+  .links b{font-size:13px;font-family:Inter,sans-serif;font-weight:700}
+}
+@media(max-width:360px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* header console switcher (every page) */
+.hcon{margin-left:auto;flex:none}
+.bar nav{margin-left:8px}
+.hcon select{font:600 15px Inter,sans-serif;min-height:40px;max-width:150px;padding:6px 30px 6px 12px;border-radius:12px;border:2px solid var(--gold);background-color:rgba(255,255,255,.08);color:#fff;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#ffc62f 50%),linear-gradient(135deg,#ffc62f 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.hcon select option{color:#1a1026;background:#fff}
+@media(max-width:480px){.logo small{display:none}.logo b{font-size:19px}.hcon select{max-width:118px;font-size:15px;padding-left:10px}.bar .wrap{gap:8px}}
+
+.bar .iconbtn,.mnav summary{flex:none;min-width:44px;justify-content:center}
+@media(max-width:1100px){.iconbtn .hide-s{display:none}}
+@media(max-width:400px){.logo b{font-size:17px}.hcon select{max-width:104px;padding-right:26px;background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%}.bar nav{margin-left:2px;gap:0}}
+@media(max-width:360px){.logo>span{display:none}}
+.logo{min-height:44px}
+@media(max-width:400px){.hcon select{max-width:134px}}
