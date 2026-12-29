@@ -120,7 +120,7 @@
           </div>
           <nav class="jump" aria-label="Jump to section">${jumps}<a href="#srcs">Sources</a></nav>
         </div>
-        <p class="info"><b>${rows.length} settings</b> · ${nCats} of ${S.cats.length} categories · ${used.length} sources · checked ${esc(S.verified)} · <span class="chg">gold</span> = change from default</p>
+        <p class="info"><b>${rows.length} settings</b> · ${nCats} of ${S.cats.length} categories · ${used.length} sources · checked ${esc(g.checked || S.verified)} · <span class="chg">gold</span> = change from default</p>
         ${g.note ? `<p class="gnote">${esc(g.note)}${refs(g.noteSrc, nums)}</p>` : ""}
         <div class="tools">
           <button type="button" class="btn solid" id="copy">${icon("copy", 18)} Copy settings</button>
@@ -180,7 +180,7 @@
 
     function copyText(g, p, gl) {
       const rows = rowsFor(g, p);
-      return [`${g.name}: ${pname(p)}, ${goal(gl).name} (Dialed In by ${S.brand}, checked ${S.verified})`, ""]
+      return [`${g.name}: ${pname(p)}, ${goal(gl).name} (Dialed In by ${S.brand}, checked ${g.checked || S.verified})`, ""]
         .concat(S.cats.flatMap((c, ci) => { const rs = rows.filter(r => r.c === ci); return rs.length ? [c.toUpperCase(), ...rs.map(r => `- ${r.n}: ${val(r, gl)}`), ""] : []; }))
         .concat([`${S.url}${href(g.id, p).replace(ext, "")}`]).join("\n");
     }

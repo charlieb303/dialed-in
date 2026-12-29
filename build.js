@@ -13,7 +13,9 @@ const R = require("./app.js")(S, G, T, SRC, EXT);
 const esc = R.esc;
 const out = (f, s) => fs.writeFileSync(path.join(__dirname, f), s);
 const urlFor = slug => S.url + (slug || "");
-const isoDate = new Date(S.verified + " 12:00").toISOString().slice(0, 10);
+const toIso = d => new Date(d + " 12:00").toISOString().slice(0, 10);
+const isoDate = toIso(S.verified);
+const latest = G.map(g => g.checked || S.verified).sort((x, y) => new Date(y) - new Date(x))[0];
 const brandName = `Dialed In by ${S.brand}`;
 const GOOGLE_VERIFY = "kNvkDKeialM50fvsV59ZfdJ_7HREt5mlOC0hmJ4PHE0"; // Google Search Console ownership (charlieb303)
 
@@ -33,10 +35,10 @@ function consoleSelect(pd) {
   }).join("")}</select></label>`;
 }
 
-function page({ slug, title, desc, pageData, main, crumbs, base }) {
+function page({ slug, title, desc, pageData, main, crumbs, base, mod }) {
   const a = base || "";
   const ld = [{
-    "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc, url: urlFor(slug), dateModified: isoDate,
+    "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc, url: urlFor(slug), dateModified: mod || isoDate,
     publisher: { "@type": "Organization", name: brandName, url: S.url, sameAs: S.socials.map(s => s.url) }
   }];
   if (crumbs) ld.push({
@@ -97,7 +99,7 @@ function page({ slug, title, desc, pageData, main, crumbs, base }) {
 ${main}
 </main>
 <footer><div class="wrap fg">
-  <div><b>${esc(brandName)}</b><p>The best settings for the games everyone's playing, by goal, for PS5, PS5 Pro, Xbox Series X|S and Switch 2. Every value is sourced and dated. Last checked ${esc(S.verified)}.</p><p>Not affiliated with any game publisher, console maker or sports team. Game names belong to their owners.</p></div>
+  <div><b>${esc(brandName)}</b><p>The best settings for the games everyone's playing, by goal, for PS5, PS5 Pro, Xbox Series X|S and Switch 2. Every value is sourced and dated. Last checked ${esc(latest)}.</p><p>Not affiliated with any game publisher, console maker or sports team. Game names belong to their owners.</p></div>
   <div><b>Follow</b><ul>${S.socials.map(s => `<li><a href="${esc(s.url)}" rel="me noopener noreferrer">${esc(s.name)} · ${esc(s.handle)}</a></li>`).join("")}</ul></div>
   <div><b>Site</b><ul><li><a href="${a}${R.href("games")}">All guides</a></li><li><a href="${a}${R.href()}#popular">Popular by console</a></li><li><a href="${a}${R.href()}#how">How we verify</a></li><li><a href="${esc(S.repo)}/issues/new" rel="noopener noreferrer">Report a problem</a></li><li><a href="${a}sitemap.xml">Sitemap</a></li></ul></div>
 </div></footer>
@@ -113,7 +115,7 @@ ${main}
 `;
 }
 
-const files = [], sitemap = [];
+const files = [], sitemap = [], lastmod = {};
 
 /* home */
 {
@@ -126,7 +128,7 @@ const files = [], sitemap = [];
     <div class="lbl">Your console</div>
     <div class="seg" id="plats" role="group" aria-label="Console">${R.platButtons(null)}</div>
     <p class="goalnote" id="plathint">Pick one to tailor the guides below.</p>
-    <div class="stats"><div><b>${G.length}</b>full guides</div><div><b>${R.totalRows()}</b>settings</div><div><b>4</b>consoles</div><div><b>${esc(S.verified.replace(/, \d+$/, ""))}</b>last checked</div></div>
+    <div class="stats"><div><b>${G.length}</b>full guides</div><div><b>${R.totalRows()}</b>settings</div><div><b>4</b>consoles</div><div><b>${esc(latest.replace(/, \d+$/, ""))}</b>last checked</div></div>
   </div>
   <div class="panel" id="feature">${R.feature(p, gl)}</div>
 </div></section>
@@ -192,28 +194,29 @@ const files = [], sitemap = [];
 for (const g of G) {
   const ov = R.overview(g);
   const consoles = g.on.map(R.pname).join(", ");
+  const chk = g.checked || S.verified, mod = toIso(chk);
   out(g.id + ".html", page({
     slug: g.id,
     title: `${g.name} best settings: ${consoles} · Dialed In`,
-    desc: `How ${g.name} runs on ${consoles}, and the best graphics, aiming, vehicle, camera and audio settings for each. Checked ${S.verified}.`,
-    pageData: { type: "overview", game: g.id },
+    desc: `How ${g.name} runs on ${consoles}, and the best graphics, aiming, vehicle, camera and audio settings for each. Checked ${chk}.`,
+    pageData: { type: "overview", game: g.id }, mod,
     crumbs: [["Games", ""], [g.short, g.id]],
     main: `<section class="hero gh"><div class="wrap">${ov.head}</div></section><div class="band"><div class="wrap">${ov.body}</div></div>`
   }));
-  files.push(g.id + ".html"); sitemap.push(g.id);
+  files.push(g.id + ".html"); sitemap.push(g.id); lastmod[g.id] = mod;
 
   for (const p of g.on) {
     const slug = R.href(g.id, p).replace(EXT, "");
     const n = R.rowsFor(g, p).length;
     out(slug + ".html", page({
       slug,
-      title: `Best ${g.name} settings for ${R.pname(p)} (${S.verified.replace(/ \d+,/, "")}) · Dialed In`,
-      desc: `${n} recommended ${g.name} settings for ${R.pname(p)}: graphics, aiming, vehicles, camera and audio, for max FPS, best visuals, competitive aim or cinematic play. Sourced and checked ${S.verified}.`,
-      pageData: { type: "game", game: g.id, plat: p },
+      title: `Best ${g.name} settings for ${R.pname(p)} (${chk.replace(/ \d+,/, "")}) · Dialed In`,
+      desc: `${n} recommended ${g.name} settings for ${R.pname(p)}: graphics, aiming, vehicles, camera and audio, for max FPS, best visuals, competitive aim or cinematic play. Sourced and checked ${chk}.`,
+      pageData: { type: "game", game: g.id, plat: p }, mod,
       crumbs: [["Games", ""], [g.short, g.id], [R.pname(p), slug]],
       main: `<section class="hero gh"><div class="wrap" id="ghead">${R.gameHero(g, p)}</div></section><div class="band"><div class="wrap" id="gbody">${R.gameBody(g, p, "fps", false)}</div></div>`
     }));
-    files.push(slug + ".html"); sitemap.push(slug);
+    files.push(slug + ".html"); sitemap.push(slug); lastmod[slug] = mod;
   }
 }
 
@@ -228,7 +231,7 @@ files.push("404.html");
 out("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#4f2683" stroke="#ffc62f" stroke-width="3"/><circle cx="17" cy="17" r="4" fill="#fff"/><path d="M17 17 L26 8" stroke="#ffc62f" stroke-width="4" stroke-linecap="round"/></svg>\n`);
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map(s => `  <url><loc>${urlFor(s)}</loc><lastmod>${isoDate}</lastmod></url>`).join("\n")}
+${sitemap.map(s => `  <url><loc>${urlFor(s)}</loc><lastmod>${lastmod[s] || isoDate}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${S.url}sitemap.xml\n`);
