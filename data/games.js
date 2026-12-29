@@ -37,7 +37,7 @@ window.TOP = {
     note: "From PlayStation Store's November 2026 download charts (US/Canada paid PS5 chart plus the free-to-play chart).",
     list: [
       ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Call of Duty: Modern Warfare 4", "modern-warfare-4"],
-      ["Call of Duty: Warzone", "warzone"], ["Roblox"], ["EA Sports FC 27", "ea-sports-fc-27"], ["NBA 2K27"], ["Madden NFL 27"],
+      ["Call of Duty: Warzone", "warzone"], ["Roblox"], ["EA Sports FC 27", "ea-sports-fc-27"], ["NBA 2K27", "nba-2k27"], ["Madden NFL 27", "madden-nfl-27"],
       ["Rocket League", "rocket-league"], ["Minecraft", "minecraft"], ["Rainbow Six Siege", "rainbow-six-siege"], ["Marvel Rivals", "marvel-rivals"], ["Apex Legends", "apex-legends"],
       ["BeamNG.drive"], ["007 First Light"], ["Grand Theft Auto V"], ["College Football 27"],
       ["Phantom Blade Zero"], ["Marvel's Wolverine"], ["PEAK"]
@@ -48,7 +48,7 @@ window.TOP = {
     list: [
       ["Grand Theft Auto VI", "gta-6"], ["Fortnite", "fortnite"], ["Roblox"], ["Minecraft", "minecraft"],
       ["Call of Duty: Modern Warfare 4", "modern-warfare-4"], ["Rocket League", "rocket-league"], ["Rainbow Six Siege", "rainbow-six-siege"], ["Grand Theft Auto V"],
-      ["NBA 2K27"], ["Madden NFL 27"], ["College Football 27"], ["Marvel Rivals", "marvel-rivals"], ["Apex Legends", "apex-legends"],
+      ["NBA 2K27", "nba-2k27"], ["Madden NFL 27", "madden-nfl-27"], ["College Football 27"], ["Marvel Rivals", "marvel-rivals"], ["Apex Legends", "apex-legends"],
       ["Overwatch"], ["Schedule I"], ["Red Dead Redemption 2"], ["EA Sports FC 27", "ea-sports-fc-27"], ["Forza Horizon 6", "forza-horizon-6"],
       ["Battlefield 6"], ["ARC Raiders"]
     ]
@@ -56,7 +56,7 @@ window.TOP = {
   switch2: {
     note: "From the Switch 2 eShop chart for the week of December 6, 2026 and Nintendo's October 2026 Europe chart. eShop charts count paid games, so Fortnite is added as the biggest free game.",
     list: [
-      ["The Legend of Zelda: Ocarina of Time"], ["Monster Hunter Wilds"], ["Rayman Legends Retold"],
+      ["The Legend of Zelda: Ocarina of Time"], ["Monster Hunter Wilds", "monster-hunter-wilds"], ["Rayman Legends Retold"],
       ["Nintendo Switch Sports Resort"], ["Xenoblade Chronicles 3"], ["Pokémon Pokopia"],
       ["Dragon Quest Monsters: The Withered World"], ["Mario Kart World"], ["Hela: Of Mice & Magic"],
       ["Professor Layton and the New World of Steam"], ["Call of Duty: Modern Warfare 4", "modern-warfare-4"],
@@ -460,6 +460,124 @@ window.GAMES.push(
       { c: 0, n: "Upscaling Mode", p: "Settings → Video → Vibrant Visuals Options", v: { fps: "Bilinear", vis: "TAAU", comp: "Bilinear", cine: "TAAU" }, s: ["skVV"] },
       { c: 0, n: "Bloom", p: "Settings → Video → Vibrant Visuals Options", v: "100%", s: ["skVV"] },
       { c: 0, n: "Render distance", p: "Settings → Video", v: { fps: "Lower until smooth", vis: "As high as stays smooth", comp: "Lower until smooth", cine: "As high as stays smooth" }, pickFor: ["fps", "vis", "comp", "cine"], s: ["wcMC"] }
+    ]
+  }
+);
+
+/* ---------- Batch 3 (December 29, 2026) ---------- */
+Object.assign(window.SOURCES, {
+  scuf2k: ["SCUF: NBA 2K27 best controller settings (updated Sep 16, 2026)", "https://www.scufgaming.com/gaming/games/nba-2k27/nba-2k27-best-controller-settings/"],
+  noob2k: ["NoobFeed: NBA 2K27 best camera and gameplay settings (Sep 10, 2026)", "https://noobfeed.com/articles/nba-2k27-camera-gameplay-settings"],
+  ts2k: ["Timesaver: NBA 2K27 best settings and sliders (Update 1.5 era)", "https://timesaver.gg/blog/nba-2k27-best-settings-sliders"],
+  nl2k: ["Nintendo Life: NBA 2K27 confirms 60 fps Performance Mode for Switch 2", "https://www.nintendolife.com/news/2026/08/nba-2k27-confirms-60-fps-performance-mode-for-switch-2"],
+  psn2k: ["PlayStation Store: NBA 2K27 (PS5 Pro Enhanced)", "https://store.playstation.com/en-us/concept/10018502"],
+  eaMad: ["EA Gridiron Notes: Madden NFL 27, the fastest Madden ever (Aug 21, 2026)", "https://www.ea.com/games/madden-nfl/madden-nfl-27/news/madden-27-the-fastest-madden-ever"],
+  civilMad: ["Civil.gg: 12 settings you need to change in Madden 27", "https://civil.gg/tips/madden-27-best-settings-to-change"],
+  gbMad: ["GamingBolt: Madden NFL 27 best game settings (Sep 2, 2026)", "https://gamingbolt.com/madden-nfl-27-guide-best-game-settings"],
+  eaAble: ["EA Accessibility: Madden NFL 27 resources", "https://www.ea.com/able/resources/madden-nfl/madden-nfl-27"],
+  trMH: ["TechRadar: Monster Hunter Wilds best graphics settings for PS5, PS5 Pro and Xbox", "https://www.techradar.com/gaming/monster-hunter-wilds-best-graphics-settings-for-ps5-ps5-pro-xbox-series-x"],
+  g8MH: ["Game8: Monster Hunter Wilds best settings for console", "https://game8.co/games/Monster-Hunter-Wilds/archives/500371"],
+  neMH: ["Nintendo Everything: Capcom's Monster Hunter Wilds Switch 2 performance table", "https://nintendoeverything.com/capcom-details-performance-for-monster-hunter-wilds-on-nintendo-switch-2/"],
+  neDF: ["Nintendo Everything on Digital Foundry: Monster Hunter Wilds Switch 2 frame rate and resolution", "https://nintendoeverything.com/monster-hunter-wilds-nintendo-switch-2-frame-rate-and-resolution/"],
+  mp1MH: ["MP1st: Monster Hunter Wilds gameplay settings you need to change", "https://mp1st.com/news/monster-hunter-wilds-gameplay-settings-you-need-to-change"],
+  icyMH: ["Icy Veins: Best settings to improve your Monster Hunter Wilds experience", "https://www.icy-veins.com/monster-hunter-wilds/news/best-settings-to-improve-your-monster-hunter-wilds-experience/"]
+});
+
+var ALL4 = ["ps5", "ps5pro", "xbox", "switch2"];
+var CTL2K = "Features → Controller Settings";
+
+window.GAMES.push(
+  {
+    id: "nba-2k27", name: "NBA 2K27", short: "NBA 2K27", color: "#ff7a1a", checked: "December 29, 2026",
+    on: ALL4,
+    perf: {
+      ps5: ["60 fps", "Plays at 60 fps. 2K describes its Switch 2 Performance Mode as the same smooth feel you get on every other platform.", ["nl2k"]],
+      ps5pro: ["PS5 Pro Enhanced", "Listed as PS5 Pro Enhanced on PlayStation Store. The settings below are the same as PS5.", ["psn2k"]],
+      xbox: ["60 fps", "Same 60 fps feel as PS5, per 2K. The settings below work the same on PS5 and Xbox; only the button names differ.", ["nl2k", "scuf2k"]],
+      switch2: ["60 fps Performance Mode", "Performance Mode runs 60 fps docked and handheld, up from 30 fps in NBA 2K26.", ["nl2k"]]
+    },
+    note: "In a basketball game the four goals mostly change the camera and the vibration. Shooting and defense settings are the same for everyone.",
+    rows: [
+      { c: 0, n: "Graphics mode", p: "Game settings", v: { fps: "Performance Mode (60 fps)", vis: "Performance Mode (60 fps)", comp: "Performance Mode (60 fps)", cine: "Performance Mode (60 fps)" }, plat: ["switch2"], w: "2K hasn't detailed the other mode, so Performance is the safe pick.", s: ["nl2k"] },
+      { c: 4, n: "Camera", p: "Options → Camera", v: { fps: "2K", vis: "2K", comp: "2K", cine: "Broadcast" }, pickFor: ["cine"], w: "2K Low is a closer option if 2K feels too far away. Offline sim players often use Broadcast.", s: ["noob2k", "ts2k", "scuf2k"] },
+      { c: 4, n: "Zoom / Height", p: "Options → Camera", v: "1 / 10", s: ["noob2k", "ts2k"] },
+      { c: 4, n: "Key Zoom / Rev Angle", p: "Options → Camera", v: "Off / Off", s: ["noob2k"] },
+      { c: 4, n: "Auto Flip / Fix Height / Flip Style", p: "Options → Camera", v: "On / On / Spin", s: ["noob2k"] },
+      { c: 4, n: "Camera in Park, Rec and Pro-Am", p: "D-pad right", v: "Set zoom and height in a MyCAREER or Play Now game first; online you can only switch the camera type", s: ["ts2k"] },
+      { c: 1, n: "Shot Timing", p: CTL2K, v: "On", s: ["scuf2k"] },
+      { c: 1, n: "Shot Timing Visual Cue", p: CTL2K, v: "Push", w: "A slightly later, beginner-friendly release point.", s: ["scuf2k", "noob2k", "ts2k"] },
+      { c: 1, n: "Shot Feedback", p: CTL2K, v: "All Shots", s: ["scuf2k", "noob2k", "ts2k"] },
+      { c: 6, n: "Jump Shot Meter", p: "Pause → Options → Customize HUD → Shot Meter Shots", v: "On while learning, then Off", w: "Meters are set per action, so you can turn off the jump shot meter and keep the free throw meter.", s: ["scuf2k", "ts2k"] },
+      { c: 6, n: "Free Throw / Dunk Meter", p: "Pause → Options → Customize HUD", v: "On / On", s: ["scuf2k"] },
+      { c: 3, n: "Pro Stick Orientation", p: CTL2K, v: "Absolute", s: ["scuf2k", "ts2k"] },
+      { c: 3, n: "Passive Dribble Hand Switches", p: CTL2K, v: "Disabled", s: ["scuf2k", "ts2k"] },
+      { c: 3, n: "Auto Lob to Moving Receiver", p: CTL2K, v: "Disabled", s: ["scuf2k", "ts2k"] },
+      { c: 3, n: "Defensive Assist Strength", p: CTL2K, v: "15 (lower it for more manual control)", s: ["scuf2k", "noob2k", "ts2k"] },
+      { c: 3, n: "Boxout Assist Strength", p: CTL2K, v: "0", s: ["scuf2k", "noob2k", "ts2k"] },
+      { c: 7, n: "Vibration / Trigger Effects", p: CTL2K, v: { fps: "Off", vis: "Off", comp: "Off", cine: "On" }, pickFor: ["fps", "vis", "cine"], w: "Personal preference.", s: ["scuf2k"] }
+    ]
+  },
+  {
+    id: "madden-nfl-27", name: "Madden NFL 27", short: "Madden 27", color: "#2f6bff", checked: "December 29, 2026",
+    on: ALL4,
+    perf: {
+      ps5: ["Up to 90 fps", "Performance runs gameplay at up to 90 fps on a 120Hz VRR TV (locked at 60 on a 60Hz TV). Visual, the default, runs 60 fps gameplay with 30 fps presentation.", ["eaMad"]],
+      ps5pro: ["100–120 fps", "Performance Pro targets 100–120 fps gameplay using PSSR and needs 120Hz and VRR on. Visual Pro, the default, runs 60 fps.", ["eaMad"]],
+      xbox: ["Up to 90 fps", "Series X has the same Performance and Visual modes as PS5. Series S sets itself: 60 fps gameplay, 30 fps presentation.", ["eaMad"]],
+      switch2: ["60 fps docked", "Performance, the default, runs 60 fps gameplay docked and 40 handheld. Visual runs 30.", ["eaMad"]]
+    },
+    note: "Frame rates are gameplay / on-field presentation. For a football game the goals mostly change the graphics mode; passing and catching settings are the same for everyone.",
+    rows: [
+      { c: 0, n: "Graphics mode", p: "Pause Menu → Graphics, or Settings", v: { fps: "Performance", vis: "Visual", comp: "Performance", cine: "Visual" }, plat: ["ps5", "xbox"], w: "Above 60 fps needs 120Hz and VRR on, on both the console and the TV. Series S has no choice.", s: ["eaMad"] },
+      { c: 0, n: "Graphics mode", p: "Pause Menu → Graphics, or Settings", v: { fps: "Performance Pro", vis: "Visual Pro", comp: "Performance Pro", cine: "Visual Pro" }, plat: ["ps5pro"], w: "100–120 fps needs 120Hz and VRR on, on both the console and the TV.", s: ["eaMad"] },
+      { c: 0, n: "Graphics mode", p: "Pause Menu → Graphics, or Settings", v: { fps: "Performance", vis: "Visual", comp: "Performance", cine: "Visual" }, plat: ["switch2"], s: ["eaMad"] },
+      { c: 7, n: "120Hz output and VRR", p: "Console display settings, and your TV", v: { fps: "On", vis: "Optional", comp: "On", cine: "Optional" }, pickFor: ["vis", "cine"], plat: ["ps5", "ps5pro", "xbox"], s: ["eaMad"] },
+      { c: 1, n: "Passing Type", p: "Settings → Edit Settings → Game Options → Passing Mechanics", v: "Placement and Accuracy", s: ["civilMad", "gbMad"] },
+      { c: 1, n: "Passing Slowdown", p: "Game Options → Passing Mechanics", v: "Off", w: "Leave it on while you learn. It only works offline.", s: ["civilMad", "gbMad"] },
+      { c: 1, n: "Reticle Speed", p: "Game Options → Passing Mechanics", v: "7", s: ["civilMad", "gbMad"] },
+      { c: 1, n: "Pass Lead Increase", p: "Game Options → Passing Mechanics", v: "Small", s: ["civilMad", "gbMad"] },
+      { c: 3, n: "Timing-Based Catching minimum throw distance", p: "Game Options → Catching", v: "Offense 5–10 yards, Defense 10 yards", s: ["civilMad", "gbMad"] },
+      { c: 6, n: "Timing-Based Catching UI Feedback", p: "Game Options → Catching", v: "On", s: ["civilMad", "gbMad"] },
+      { c: 3, n: "AI Wide Receiver for User Teams", p: "Game Options → Catching", v: "On", s: ["civilMad"] },
+      { c: 3, n: "Ball Hawk / Heat Seeker", p: "Game Options", v: "On / On (200%)", s: ["civilMad", "gbMad"] },
+      { c: 3, n: "Switch Stick Delay", p: "Game Options", v: "Slight", s: ["civilMad", "gbMad"] },
+      { c: 3, n: "Auto Flip Defensive Play Call", p: "Coaching Adjustments (click the right stick in game)", v: "On", s: ["civilMad", "gbMad"] },
+      { c: 3, n: "Auto Pass Protection", p: "Coaching Adjustments", v: "Base or Empty, never Off", s: ["civilMad", "gbMad"] },
+      { c: 3, n: "Kick Meter Style / Control Scheme", p: "Game Options → Kicking Mechanics", v: "Multimeter / Tap and Hold", s: ["civilMad"] },
+      { c: 6, n: "Controlled Player Art", p: "Game Options → Gameplay Helpers", v: "On", s: ["civilMad"] },
+      { c: 6, n: "Enlarge On Field Graphics", p: "Settings → Accessibility", v: "On if the button icons look small", s: ["civilMad"] },
+      { c: 7, n: "Controller Vibration", p: "Settings → Accessibility → Input Settings", v: { fps: "Off", vis: "Normal", comp: "Off", cine: "Normal" }, pick: true, w: "Options are Off, Normal or Assist Mode.", s: ["eaAble"] }
+    ]
+  },
+  {
+    id: "monster-hunter-wilds", name: "Monster Hunter Wilds", short: "MH Wilds", color: "#d9a441", checked: "December 29, 2026",
+    on: ALL4,
+    perf: {
+      ps5: ["30, 40 or 60 fps", "Prioritize Resolution runs 30 fps (1728p rendered), Balanced 40 fps (1404p) and Prioritize Framerate 60 fps (1080p). All output at 4K.", ["trMH"]],
+      ps5pro: ["Ray tracing or 60 fps", "Prioritize Resolution renders native 4K at 30 fps with ray tracing, Balanced runs 40 fps with ray tracing, and Prioritize Framerate runs 60 fps without it, capped or uncapped.", ["trMH"]],
+      xbox: ["Series X: 30, 40 or 60 fps", "Series X has the same three modes as PS5. Series S is locked to 1080p at 30 fps.", ["trMH"]],
+      switch2: ["30 fps", "Docked has Prioritize Graphics (1260p) and Prioritize Framerate (1080p), both targeting 30 fps. Handheld has one mode at 864p. Digital Foundry found a toggle to unlock the frame rate, about 40–55 fps in Framerate mode.", ["neMH", "neDF"]]
+    },
+    note: "Monster Hunter has no aiming-heavy competitive mode, so Competitive aim here means the clearest view of the monster and the fastest controls.",
+    rows: [
+      { c: 0, n: "Performance Settings", p: "Options → Graphics", v: { fps: "Prioritize Framerate (60 fps)", vis: "Prioritize Resolution (30 fps)", comp: "Prioritize Framerate (60 fps)", cine: "Balanced (40 fps)" }, pickFor: ["cine"], plat: ["ps5", "xbox"], w: "Balanced needs a 120Hz TV. Series S has no modes.", s: ["trMH", "g8MH"] },
+      { c: 0, n: "Performance Settings", p: "Options → Graphics", v: { fps: "Prioritize Framerate, uncapped with a VRR TV", vis: "Prioritize Resolution (native 4K, ray tracing)", comp: "Prioritize Framerate (60 fps)", cine: "Balanced (40 fps, ray tracing)" }, plat: ["ps5pro"], w: "TechRadar suggests starting in Balanced if you have a 120Hz TV.", s: ["trMH"] },
+      { c: 0, n: "Performance Settings (docked)", p: "Options → Graphics", v: { fps: "Prioritize Framerate, frame rate unlocked", vis: "Prioritize Graphics (1260p)", comp: "Prioritize Framerate", cine: "Prioritize Graphics (1260p)" }, plat: ["switch2"], w: "Handheld has one mode (864p, 30 fps). Unlocked runs smoother but less evenly.", s: ["neMH", "neDF"] },
+      { c: 7, n: "120 Hz Output", p: "Options → Graphics", v: "On", w: "Needed for Balanced's 40 fps mode.", plat: ["ps5", "ps5pro", "xbox"], s: ["g8MH", "trMH"] },
+      { c: 0, n: "Motion Blur", p: "Options → Graphics", v: "Off", w: "Cleans up the washed-out look, especially in storms.", s: ["trMH", "g8MH", "mp1MH"] },
+      { c: 7, n: "HDR Highlights / Shadows", p: "Options → Display", v: "Lower highlights (6 on PS5 Pro), darken shadows", w: "Fixes the grey, washed-out image.", plat: ["ps5", "ps5pro", "xbox"], s: ["trMH"] },
+      { c: 4, n: "Camera Distance", p: "Options → Camera", v: "10 (maximum)", s: ["g8MH", "mp1MH", "icyMH"] },
+      { c: 4, n: "Camera Shake / Camera Ambient Sway", p: "Options → Camera", v: { fps: "1 / 1", vis: "1 / 1", comp: "1 / 1", cine: "Default" }, pickFor: ["cine"], s: ["g8MH", "icyMH"] },
+      { c: 4, n: "Focus Camera", p: "Options → Camera", v: "Disable", s: ["g8MH", "icyMH"] },
+      { c: 4, n: "Target Camera Control Type", p: "Options → Camera", v: "Type 1", w: "Press L1 / LB once to face the monster, twice to face where your hunter faces.", s: ["g8MH"] },
+      { c: 4, n: "Target Filtering", p: "Options → Camera", v: "Large Monsters Only", s: ["g8MH"] },
+      { c: 1, n: "Aim / Focus Mode Controls", p: "Options → Controls", v: "Advanced: Hold for ranged weapons, Toggle for melee", s: ["g8MH"] },
+      { c: 3, n: "Item Use Controls", p: "Options → Controls", v: "Type 2 (R3 confirms)", s: ["g8MH"] },
+      { c: 3, n: "Hold Confirmation Duration", p: "Options → Controls", v: "Short", s: ["g8MH"] },
+      { c: 2, n: "Call Seikret Controls", p: "Options → Controls", v: "Type 3", s: ["g8MH"] },
+      { c: 2, n: "Seikret Auto-Explore", p: "Options → Game", v: "Off", s: ["g8MH"] },
+      { c: 6, n: "Minimap Rotation", p: "Options → Game", v: "Fixed", s: ["g8MH", "mp1MH"] },
+      { c: 6, n: "Damage Numbers Display", p: "Options → Game", v: "With Decimals", s: ["g8MH", "icyMH"] }
     ]
   }
 );
